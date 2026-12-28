@@ -33,7 +33,7 @@ async function handle(req,env){
   const name=clean(d.name,80),email=clean(d.email,190).toLowerCase(),password=typeof d.password==="string"?d.password:"";
   if(name.length<2||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||password.length<10||password.length>128)return json({error:"INVALID_FIELDS",message:"Ad, düzgün e-poçt və ən azı 10 simvolluq parol daxil et."},400);
   const ip=req.headers.get("cf-connecting-ip")||"unknown";if(!await rate(env.DB,"reg:"+await sha(ip),5,3600000))return json({error:"RATE_LIMIT",message:"Çox sayda cəhd oldu. Bir saat sonra yenidən yoxla."},429);
-  if(await env.DB.prepare("SELECT id FROM users WHERE email=?").bind(email).first())return json({error:"EMAIL_EXISTS",message:"Bu e-poçtla hesab mövcuddur. Daxil ol."},409);
+  if(await env.DB.prepare("SELECT id FROM users WHERE email=?").bind(email).first())return json({error:"REGISTER_FAILED",message:"Bu məlumatlarla hesab yaratmaq mümkün olmadı. Daxil olma məlumatlarını yoxla."},400);
   const salt=random(16),hash=await passHash(password,salt),id=crypto.randomUUID(),now=Date.now();
   try{await env.DB.prepare("INSERT INTO users(id,email,name,password_hash,password_salt,created_at) VALUES(?,?,?,?,?,?)").bind(id,email,name,hash,b64(salt),now).run()}catch{return json({error:"REGISTER_FAILED",message:"Hesab yaratmaq mümkün olmadı. E-poçtu yoxla."},409)}
   const token=await newSession(env.DB,id);return json({user:{id,email,name}},201,{"set-cookie":setCookie(token)});
@@ -49,8 +49,8 @@ async function handle(req,env){
  if(method==="POST"&&path==="logout"){const t=cookie(req,COOKIE);if(t)await env.DB.prepare("DELETE FROM sessions WHERE token_hash=?").bind(await sha(t)).run();return json({ok:true},200,{"set-cookie":clearCookie()})}
  if(method==="GET"&&path==="me"){
   const user=await getUser(req,env.DB);if(!user)return json({error:"AUTH_REQUIRED",message:"Davam etmək üçün hesabına daxil ol."},401);
-  const [e,p]=await Promise.all([env.DB.prepare("SELECT course_id,created_at FROM enrollments WHERE user_id=? ORDER BY created_at DESC").bind(user.id).all(),env.DB.prepare("SELECT course_id,lesson_id,completed,quiz_score,updated_at FROM progress WHERE user_id=?").bind(user.id).all()]);
-  return json({user,enrollments:e.results||[],progress:p.results||[]});
+  const [e,p,a]=await Promise.all([env.DB.prepare("SELECT course_id,created_at FROM enrollments WHERE user_id=? ORDER BY created_at DESC").bind(user.id).all(),env.DB.prepare("SELECT course_id,lesson_id,completed,quiz_score,updated_at FROM progress WHERE user_id=?").bind(user.id).all(),env.DB.prepare("SELECT course_id,lesson_id,selected_answer,correct,created_at FROM lesson_attempts WHERE user_id=? ORDER BY created_at DESC LIMIT 100").bind(user.id).all()]);
+  return json({user,enrollments:e.results||[],progress:p.results||[],attempts:a.results||[]});
  }
  if(method==="GET"&&path==="history"){
   const user=await getUser(req,env.DB);if(!user)return json({error:"AUTH_REQUIRED",message:"Daxil ol."},401);
@@ -61,14 +61,20 @@ async function handle(req,env){
   let d;try{d=await readBody(req)}catch(e){return json({error:e.message},400)}const c=COURSES.find(x=>x.id===d.courseId);if(!c)return json({error:"NOT_FOUND",message:"Proqram tapılmadı."},404);
   await env.DB.prepare("INSERT OR IGNORE INTO enrollments(id,user_id,course_id,created_at) VALUES(?,?,?,?)").bind(crypto.randomUUID(),user.id,c.id,Date.now()).run();return json({ok:true});
  }
- if(method==="POST"&&path==="progress"){
+ if(method==="POST"&&path==="attempt"){
   const user=await getUser(req,env.DB);if(!user)return json({error:"AUTH_REQUIRED",message:"Daxil ol."},401);
-  let d;try{d=await readBody(req)}catch(e){return json({error:e.message},400)}const found=findLesson(clean(d.courseId,40),clean(d.lessonId,40));if(!found)return json({error:"NOT_FOUND",message:"Dərs tapılmadı."},404);
+  let d;try{d=await readBody(req)}catch(e){return json({error:e.message},400)}
+  const found=findLesson(clean(d.courseId,40),clean(d.lessonId,40)),selected=Number(d.selectedAnswer);
+  if(!found||!Number.isInteger(selected)||selected<0||selected>=found.module.quiz.options.length)return json({error:"INVALID_ANSWER",message:"Cavabı və dərsi yoxla."},400);
   if(!await env.DB.prepare("SELECT id FROM enrollments WHERE user_id=? AND course_id=?").bind(user.id,found.course.id).first())return json({error:"NOT_ENROLLED",message:"Əvvəlcə proqrama qoşul."},403);
-  const score=Math.max(0,Math.min(100,Number(d.quizScore)||0));if(score<70)return json({error:"QUIZ_REQUIRED",message:"Dərsi tamamlamaq üçün yoxlama sualından keç."},400);
-  await env.DB.prepare("INSERT INTO progress(id,user_id,course_id,lesson_id,completed,quiz_score,updated_at) VALUES(?,?,?,?,1,?,?) ON CONFLICT(user_id,course_id,lesson_id) DO UPDATE SET completed=1,quiz_score=MAX(COALESCE(progress.quiz_score,0),excluded.quiz_score),updated_at=excluded.updated_at").bind(crypto.randomUUID(),user.id,found.course.id,found.module.id,score,Date.now()).run();return json({ok:true,completed:true});
- }
- if(method==="POST"&&path==="ask"){
+  const correct=selected===found.module.quiz.answer,now=Date.now();
+  await env.DB.prepare("INSERT INTO lesson_attempts(id,user_id,course_id,lesson_id,selected_answer,correct,created_at) VALUES(?,?,?,?,?,?,?)").bind(crypto.randomUUID(),user.id,found.course.id,found.module.id,selected,correct?1:0,now).run();
+  if(correct)await env.DB.prepare("INSERT INTO progress(id,user_id,course_id,lesson_id,completed,quiz_score,updated_at) VALUES(?,?,?,?,1,100,?) ON CONFLICT(user_id,course_id,lesson_id) DO UPDATE SET completed=1,quiz_score=MAX(COALESCE(progress.quiz_score,0),100),updated_at=excluded.updated_at").bind(crypto.randomUUID(),user.id,found.course.id,found.module.id,now).run();
+  const attempts=await env.DB.prepare("SELECT COUNT(*) AS total,SUM(CASE WHEN correct=0 THEN 1 ELSE 0 END) AS mistakes FROM lesson_attempts WHERE user_id=? AND course_id=? AND lesson_id=?").bind(user.id,found.course.id,found.module.id).first();
+  return json({correct,feedback:found.module.quiz.why,completed:correct,attempts:attempts?.total||1,mistakes:attempts?.mistakes||0,correctAnswer:found.module.quiz.options[found.module.quiz.answer],recommendation:correct?(attempts?.mistakes>0?"Bu mövzuda əvvəl səhv etmisən, növbəti dərsə keçməzdən əvvəl izahı bir dəfə də nəzərdən keçir.":"Mövzunu mənimsədin. Növbəti dərsə keçə bilərsən."):"İzahı yenidən oxu, nümunəni araşdır və AI müəllimdən bu anlayışı başqa üsulla izah etməsini ist."});
+}
+if(method==="POST"&&path==="progress")return json({error:"USE_ATTEMPT",message:"Dərsi tamamlamaq üçün cavabı /attempt endpoint-i ilə yoxla."},410);
+if(method==="POST"&&path==="ask"){
   const user=await getUser(req,env.DB);if(!user)return json({error:"AUTH_REQUIRED",message:"Daxil ol."},401);
   let d;try{d=await readBody(req)}catch(e){return json({error:e.message},400)}const courseId=clean(d.courseId,40),lessonId=clean(d.lessonId,24),message=clean(d.message,1400),found=findLesson(courseId,lessonId);
   if(!found||message.length<2)return json({error:"INVALID_MESSAGE",message:"Dərsi və sualını yoxla."},400);
@@ -80,9 +86,10 @@ async function handle(req,env){
   const reservation=await env.DB.prepare("INSERT INTO daily_ai_usage(day,requests) VALUES(?,1) ON CONFLICT(day) DO UPDATE SET requests=requests+1 WHERE requests<? RETURNING requests").bind(day,GLOBAL_LIMIT).first();
   if(!reservation)return json({error:"GLOBAL_LIMIT",message:"AIRAN AI müəlliminin bu gün üçün ümumi pulsuz cavab imkanı bitib. Dərslər açıq qalır; imkan gecə yenilənəcək."},429);
   await env.DB.prepare("INSERT INTO user_ai_usage(user_id,day,requests) VALUES(?,?,1) ON CONFLICT(user_id,day) DO UPDATE SET requests=requests+1").bind(user.id,day).run();
-  const recent=await env.DB.prepare("SELECT role,content FROM chat_messages WHERE user_id=? AND lesson_id=? ORDER BY created_at DESC LIMIT 8").bind(user.id,lessonId).all();
+  const [recent,attempts]=await Promise.all([env.DB.prepare("SELECT role,content FROM chat_messages WHERE user_id=? AND lesson_id=? ORDER BY created_at DESC LIMIT 8").bind(user.id,lessonId).all(),env.DB.prepare("SELECT selected_answer,correct,created_at FROM lesson_attempts WHERE user_id=? AND course_id=? AND lesson_id=? ORDER BY created_at DESC LIMIT 5").bind(user.id,courseId,lessonId).all()]);
   const history=(recent.results||[]).reverse().map(x=>({role:x.role,content:x.content}));
-  const system="Sən AIRAN akademiyasının müəllimisən. Tələbəyə mövzunu başa düşməyə kömək et, sadə və dəqiq izah ver, nümunə göstər və lazım olanda qısa yoxlama sualı ver. Əsasən Azərbaycan dilində cavab ver. Dərsin kontekstindən kənara çıxanda bunu bildir. Fakt və mənbə uydurma. Proqram: "+found.course.title+". Dərs: "+found.module.title+". Xülasə: "+found.module.summary+". Material: "+found.module.body.join(" ")+" Nümunə: "+found.module.example;
+  const learner=attempts.results?.length?" Son yoxlama nəticələri (ən yenisi əvvəl): "+attempts.results.map(x=>(x.correct?"düzgün":"səhv")+", seçilən cavab indeksi "+x.selected_answer).join("; "):" Bu dərs üzrə hələ yoxlama nəticəsi yoxdur.";
+  const system="Sən AIRAN akademiyasının fərdi AI müəllimisən. Tələbənin sualına cavab verərkən onun səviyyəsini və son yoxlama nəticələrini nəzərə al. Təkrar səhv etdiyi anlayışı daha sadə dildə, başqa analogiya və addım-addım nümunə ilə izah et; düzgün cavab veribsə mövzunu dərinləşdir. Səhvini mühakimə etmə. Lazım olduqda fərdi əlavə tapşırıq və qısa yoxlama sualı hazırla. Cavabı konkret, anlaşılan və əsasən Azərbaycan dilində ver. Dərsin kontekstindən kənara çıxanda bunu bildir. Fakt və mənbə uydurma. Proqram: "+found.course.title+". Dərs: "+found.module.title+". Xülasə: "+found.module.summary+". Material: "+found.module.body.join(" ")+" Nümunə: "+found.module.example+learner;
   try{
    const out=await env.AI.run(MODEL,{messages:[{role:"system",content:system},...history,{role:"user",content:message}],max_tokens:320,temperature:0.35});
    const answer=clean(out?.response||out?.result?.response||"",4500);if(!answer)throw Error("EMPTY");
