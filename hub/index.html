@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#08090d">
-  <meta name="description" content="Milyonchu, ONEDROP və Airan Lab.">
+  <meta name="description" content="Milyonchu, ONEDROP, Airan Lab və Roguelike.">
   <meta property="og:title" content="M. Projects">
   <meta property="og:description" content="Milyonchu, ONEDROP və Airan Lab.">
   <title>M. Projects</title>
@@ -53,7 +53,7 @@
     }
     .projects {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 18px;
     }
     .glass {
@@ -130,6 +130,7 @@
     .million { --tint: 151, 220, 194; }
     .onedrop { --tint: 210, 213, 228; }
     .airan { --tint: 178, 164, 255; }
+    .roguelike { --tint: 255, 178, 130; }
     .copy { margin-top: 60px; }
     h2 {
       margin: 0 0 8px;
@@ -182,6 +183,9 @@
     .social:hover { color: #fff; }
     a { color: inherit; text-decoration: none; }
     a:focus-visible { outline: 2px solid rgba(205,199,255,.95); outline-offset: 4px; }
+    @media (max-width: 980px) {
+      .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     @media (max-width: 780px) {
       body { padding-left: 20px; padding-right: 20px; }
       .projects { grid-template-columns: 1fr; gap: 13px; max-width: 520px; margin: 0 auto; }
@@ -242,6 +246,18 @@
         <div class="actions">
           <a class="open" href="https://airanlab.pages.dev" target="_blank" rel="noopener noreferrer">Aç <span>↗</span></a>
           <a class="social" href="https://www.instagram.com/airan.lab/" target="_blank" rel="noopener noreferrer">@airan.lab</a>
+        </div>
+      </article>
+
+      <article class="glass roguelike">
+        <div class="mark" aria-hidden="true">◈</div>
+        <div class="copy">
+          <h2>Roguelike</h2>
+          <p class="description">Roguelike oyun layihəsi.</p>
+        </div>
+        <div class="actions">
+          <a class="open" href="https://rlb.pages.dev" target="_blank" rel="noopener noreferrer">Aç <span>↗</span></a>
+          <a class="social" href="https://www.instagram.com/rougelikebaku/" target="_blank" rel="noopener noreferrer">@rougelikebaku</a>
         </div>
       </article>
     </section>
