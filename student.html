@@ -56,14 +56,13 @@ function renderStudyPlan(){
  if(!me.enrollments.length){const msg='<div class="empty">Fərdi planın qurulması üçün əvvəlcə bir proqrama qoşul.</div>';host.innerHTML=msg;home.innerHTML='<h3>Fərdi tədris</h3><p>Proqrama qoşulduqdan sonra növbəti dərsin və möhkəmləndirməli olduğun mövzular burada görünəcək.</p><button class="btn" data-goto="catalog">Proqram seç →</button>';home.querySelector("[data-goto]").onclick=()=>showView("catalog");$("#weakTopics").innerHTML=msg;return}
  let next=null;
  for(const e of me.enrollments){const course=courses.find(x=>x.id===e.course_id);if(!course)continue;const lesson=course.modules.find(m=>!me.progress.some(p=>p.course_id===course.id&&p.lesson_id===m.id&&p.completed===1));if(lesson){next={course,lesson};break}}
- const recentMistakes=(me.attempts||[]).filter(a=>!a.correct);
- const weakMap=new Map();for(const a of recentMistakes){const k=a.course_id+"|"+a.lesson_id;if(!weakMap.has(k))weakMap.set(k,a)}
- const weak=[...weakMap.values()].slice(0,6);
+ const latestByLesson=new Map();for(const a of (me.attempts||[])){const k=a.course_id+"|"+a.lesson_id;if(!latestByLesson.has(k))latestByLesson.set(k,a)}
+ const weak=[...latestByLesson.values()].filter(a=>!a.correct).slice(0,6);
  const plan=next?'<div class="insight"><h3>'+next.course.title+' / '+next.lesson.title+'</h3><p>'+((attemptsFor(next.course.id,next.lesson.id).some(a=>!a.correct))?'Bu mövzuda əvvəl səhv cavabın olub. Dərsi təkrar oxu, nümunəni yoxla və AI müəllimdən fərqli izah ist.':'Növbəti tamamlanmamış dərsin budur. Materialı oxu, praktiki tapşırığı et və bilik yoxlamasından keç.')+'</p><button class="btn primary" data-start="'+next.course.id+'">Dərsə davam et →</button></div>':'<div class="insight"><h3>Proqramlarını tamamladın.</h3><p>Qoşulduğun bütün dərsləri bitirmisən. Biliklərini möhkəmləndirmək üçün AI müəllimdən yekun praktiki layihə istə.</p></div>';
  host.innerHTML=plan;home.innerHTML=plan;
  [host,home].forEach(root=>{const b=root.querySelector("[data-start]");if(b)b.onclick=()=>openCourse(b.dataset.start)});
- $("#weakTopics").innerHTML=weak.length?weak.map(a=>{const co=courses.find(x=>x.id===a.course_id),m=co?.modules.find(x=>x.id===a.lesson_id);return '<article class="coursecard"><div class="coursemeta"><span>'+co?.title+'</span><span>YENİDƏN BAX</span></div><h3>'+m?.title+'</h3><p>Bu mövzuda səhv cavab qeydə alınıb. İzahı və nümunəni təkrar et, sonra AI müəllimdən əlavə tapşırıq al.</p><button class="btn" data-review="'+a.course_id+'">Mövzunu təkrar et →</button></article>'}).join(""):'<div class="empty">Hələ zəif mövzu qeydə alınmayıb. Yoxlama nəticələrin burada görünəcək.</div>';
- $("#weakTopics").querySelectorAll("[data-review]").forEach(b=>b.onclick=()=>openCourse(b.dataset.review));
+ $("#weakTopics").innerHTML=weak.length?weak.map(a=>{const co=courses.find(x=>x.id===a.course_id),m=co?.modules.find(x=>x.id===a.lesson_id);return '<article class="coursecard"><div class="coursemeta"><span>'+co?.title+'</span><span>YENİDƏN BAX</span></div><h3>'+m?.title+'</h3><p>Bu mövzuda səhv cavab qeydə alınıb. İzahı və nümunəni təkrar et, sonra AI müəllimdən əlavə tapşırıq al.</p><button class="btn" data-review-course="'+a.course_id+'" data-review-lesson="'+a.lesson_id+'">Mövzunu təkrar et →</button></article>'}).join(""):'<div class="empty">Hələ zəif mövzu qeydə alınmayıb. Yoxlama nəticələrin burada görünəcək.</div>';
+ $("#weakTopics").querySelectorAll("[data-review-course]").forEach(b=>b.onclick=()=>{openCourse(b.dataset.reviewCourse);openLesson(b.dataset.reviewLesson)});
 }
 function renderResults(){
  const all=me.attempts||[],correct=all.filter(a=>a.correct).length;
