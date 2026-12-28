@@ -3,34 +3,61 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#08090d">
-  <meta name="description" content="Milyonchu, ONEDROP, Airan Lab və Roguelike.">
+  <meta name="theme-color" content="#090a0f">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="M. Projects — Milyonchu, ONEDROP, Airan Lab və Roguelike. Müxtəlif sahələrdə yaradılan müstəqil rəqəmsal layihələr.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://mprojects.pages.dev/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="az_AZ">
+  <meta property="og:site_name" content="M. Projects">
   <meta property="og:title" content="M. Projects">
-  <meta property="og:description" content="Milyonchu, ONEDROP və Airan Lab.">
+  <meta property="og:description" content="Milyonchu, ONEDROP, Airan Lab və Roguelike. Müxtəlif ideyalar, real layihələr.">
+  <meta property="og:url" content="https://mprojects.pages.dev/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="M. Projects">
+  <meta name="twitter:description" content="Milyonchu, ONEDROP, Airan Lab və Roguelike.">
   <title>M. Projects</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "M. Projects",
+    "url": "https://mprojects.pages.dev/",
+    "inLanguage": "az",
+    "description": "Müxtəlif sahələrdə yaradılan müstəqil rəqəmsal layihələr.",
+    "hasPart": [
+      {"@type":"WebSite","name":"Milyonchu","url":"https://milyonchu.pages.dev/"},
+      {"@type":"WebSite","name":"ONEDROP","url":"https://shoponedrop.pages.dev/"},
+      {"@type":"WebSite","name":"Airan Lab","url":"https://airanlab.pages.dev/"},
+      {"@type":"WebSite","name":"Roguelike","url":"https://rlb.pages.dev/"}
+    ]
+  }
+  </script>
   <style>
     :root {
       color-scheme: dark;
-      --ink: #f5f5f7;
-      --muted: rgba(239,241,248,.58);
-      --glass: rgba(255,255,255,.075);
-      --edge: rgba(255,255,255,.19);
+      --text: #f5f5f7;
+      --muted: rgba(239,241,248,.72);
+      --line: rgba(255,255,255,.16);
+      --ease: cubic-bezier(.2,.75,.25,1);
     }
-    * { box-sizing: border-box; }
-    html { min-height: 100%; background: #08090d; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { min-height: 100%; background: #090a0f; }
     body {
       min-height: 100svh;
       margin: 0;
-      padding: max(28px, env(safe-area-inset-top)) 24px max(28px, env(safe-area-inset-bottom));
+      padding: max(28px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left));
       display: grid;
       place-items: center;
       overflow-x: hidden;
-      color: var(--ink);
+      color: var(--text);
       background:
-        radial-gradient(ellipse 58% 48% at 12% 8%, rgba(121,111,255,.18), transparent 72%),
-        radial-gradient(ellipse 50% 54% at 88% 88%, rgba(105,197,183,.13), transparent 72%),
-        radial-gradient(ellipse 45% 38% at 52% 48%, rgba(255,255,255,.045), transparent 75%),
-        #08090d;
+        radial-gradient(ellipse 54% 48% at 8% 4%, rgba(126,112,255,.18), transparent 72%),
+        radial-gradient(ellipse 48% 50% at 96% 94%, rgba(95,191,171,.14), transparent 72%),
+        radial-gradient(ellipse 50% 42% at 50% 52%, rgba(255,255,255,.045), transparent 76%),
+        #090a0f;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", sans-serif;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
@@ -41,45 +68,49 @@
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      opacity: .22;
-      background: linear-gradient(115deg, transparent 15%, rgba(255,255,255,.035) 48%, transparent 78%);
-      mask-image: radial-gradient(ellipse at center, #000 12%, transparent 78%);
+      opacity: .16;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.17'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
     }
     .stage {
       position: relative;
       z-index: 1;
-      width: min(1080px, 100%);
+      width: min(100%, 940px);
       margin: auto;
     }
     .projects {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 17px;
     }
-    .glass {
-      --tint: 190, 220, 215;
+    .project {
+      --accent: 177, 215, 200;
       position: relative;
       isolation: isolate;
       display: flex;
-      min-height: 326px;
+      min-height: 276px;
       flex-direction: column;
       overflow: hidden;
-      padding: 29px 27px 25px;
-      border: 1px solid var(--edge);
-      border-radius: 29px;
+      padding: 27px 28px 24px;
+      border: 1px solid var(--line);
+      border-radius: 27px;
       background:
-        linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.035) 48%, rgba(255,255,255,.055)),
-        rgba(28,30,39,.24);
-      -webkit-backdrop-filter: blur(34px) saturate(180%);
-      backdrop-filter: blur(34px) saturate(180%);
+        linear-gradient(145deg, rgba(255,255,255,.125), rgba(255,255,255,.035) 52%, rgba(255,255,255,.055)),
+        rgba(25,27,36,.42);
+      -webkit-backdrop-filter: blur(34px) saturate(175%);
+      backdrop-filter: blur(34px) saturate(175%);
       box-shadow:
-        inset 0 1px 0 rgba(255,255,255,.28),
+        inset 0 1px 0 rgba(255,255,255,.25),
         inset 0 -1px 0 rgba(255,255,255,.035),
-        0 18px 55px rgba(0,0,0,.24),
-        0 2px 10px rgba(0,0,0,.12);
-      transition: transform .45s cubic-bezier(.2,.8,.2,1), border-color .35s ease, background .35s ease, box-shadow .35s ease;
+        0 18px 54px rgba(0,0,0,.22);
+      transform: translateZ(0);
+      animation: appear .7s var(--ease) both;
+      transition: transform .38s var(--ease), border-color .3s ease, box-shadow .38s ease, background .3s ease;
     }
-    .glass::before {
+    .project:nth-child(2) { animation-delay: .07s; }
+    .project:nth-child(3) { animation-delay: .14s; }
+    .project:nth-child(4) { animation-delay: .21s; }
+    .project::before {
       content: "";
       position: absolute;
       z-index: -1;
@@ -87,11 +118,10 @@
       border-radius: inherit;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 85% 45% at 5% 0%, rgba(255,255,255,.16), transparent 72%),
-        radial-gradient(ellipse 70% 60% at 100% 100%, rgba(var(--tint),.12), transparent 75%);
-      opacity: .9;
+        radial-gradient(ellipse 78% 58% at 0% 0%, rgba(255,255,255,.15), transparent 74%),
+        radial-gradient(ellipse 72% 68% at 100% 100%, rgba(var(--accent),.13), transparent 74%);
     }
-    .glass::after {
+    .project::after {
       content: "";
       position: absolute;
       z-index: -1;
@@ -99,165 +129,193 @@
       left: 12%;
       width: 76%;
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,.52), transparent);
-      opacity: .7;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.5), transparent);
+      opacity: .72;
     }
-    .glass:hover {
-      transform: translateY(-6px) scale(1.012);
-      border-color: rgba(255,255,255,.31);
+    .project:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255,255,255,.29);
       background:
-        linear-gradient(145deg, rgba(255,255,255,.17), rgba(255,255,255,.05) 48%, rgba(255,255,255,.075)),
-        rgba(28,30,39,.3);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.32), 0 25px 70px rgba(0,0,0,.3);
+        linear-gradient(145deg, rgba(255,255,255,.16), rgba(255,255,255,.045) 52%, rgba(255,255,255,.07)),
+        rgba(25,27,36,.5);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 25px 64px rgba(0,0,0,.29);
     }
+    .millionchu { --accent: 139, 218, 185; }
+    .onedrop { --accent: 211, 215, 199; }
+    .airan { --accent: 181, 160, 255; }
+    .roguelike { --accent: 255, 170, 115; }
     .mark {
       display: grid;
-      width: 54px;
-      height: 54px;
-      margin-bottom: auto;
+      width: 51px;
+      height: 51px;
+      flex: 0 0 auto;
       place-items: center;
-      border: 1px solid rgba(255,255,255,.24);
-      border-radius: 19px;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 17px;
       color: rgba(255,255,255,.96);
-      background: linear-gradient(145deg, rgba(255,255,255,.2), rgba(255,255,255,.055));
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 8px 22px rgba(0,0,0,.14);
+      background: linear-gradient(145deg, rgba(255,255,255,.19), rgba(255,255,255,.055));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 8px 22px rgba(0,0,0,.13);
       -webkit-backdrop-filter: blur(18px);
       backdrop-filter: blur(18px);
-      font-size: 24px;
-      font-weight: 450;
+      font-size: 23px;
+      font-weight: 480;
       letter-spacing: -1px;
     }
-    .million { --tint: 151, 220, 194; }
-    .onedrop { --tint: 210, 213, 228; }
-    .airan { --tint: 178, 164, 255; }
-    .roguelike { --tint: 255, 178, 130; }
-    .copy { margin-top: 60px; }
+    .copy { margin-top: auto; padding-top: 34px; }
     h2 {
-      margin: 0 0 8px;
-      font-size: clamp(24px, 2.4vw, 29px);
+      margin: 0 0 9px;
+      font-size: clamp(25px, 3vw, 31px);
       line-height: 1.08;
-      font-weight: 620;
-      letter-spacing: -.9px;
+      font-weight: 640;
+      letter-spacing: -1.05px;
     }
     .description {
+      max-width: 34ch;
+      min-height: 42px;
       margin: 0;
       color: var(--muted);
       font-size: 13px;
-      line-height: 1.55;
-      letter-spacing: -.1px;
+      line-height: 1.6;
+      letter-spacing: -.12px;
     }
     .actions {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-top: 25px;
+      gap: 14px;
+      margin-top: 21px;
+      padding-top: 17px;
+      border-top: 1px solid rgba(255,255,255,.105);
     }
     .open {
       display: inline-flex;
+      min-height: 40px;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      min-height: 42px;
-      padding: 0 17px;
-      border: 1px solid rgba(255,255,255,.27);
+      padding: 0 16px;
+      border: 1px solid rgba(255,255,255,.25);
       border-radius: 999px;
       color: #fff;
-      background: linear-gradient(180deg, rgba(255,255,255,.19), rgba(255,255,255,.085));
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 5px 14px rgba(0,0,0,.12);
+      background: linear-gradient(180deg, rgba(255,255,255,.19), rgba(255,255,255,.075));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 5px 14px rgba(0,0,0,.12);
       -webkit-backdrop-filter: blur(18px) saturate(160%);
       backdrop-filter: blur(18px) saturate(160%);
       font-size: 12px;
-      font-weight: 590;
+      font-weight: 620;
       white-space: nowrap;
       transition: background .2s ease, transform .2s ease, border-color .2s ease;
     }
-    .open:hover { transform: translateY(-1px); background: rgba(255,255,255,.22); border-color: rgba(255,255,255,.42); }
-    .open span { font-size: 15px; line-height: 1; opacity: .8; }
+    .open:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255,255,255,.4);
+      background: rgba(255,255,255,.22);
+    }
+    .open .arrow { font-size: 15px; line-height: 1; opacity: .82; }
     .social {
-      color: rgba(245,246,250,.62);
+      color: rgba(245,246,250,.72);
       font-size: 11px;
       white-space: nowrap;
       transition: color .2s ease;
     }
     .social:hover { color: #fff; }
     a { color: inherit; text-decoration: none; }
-    a:focus-visible { outline: 2px solid rgba(205,199,255,.95); outline-offset: 4px; }
-    @media (max-width: 980px) {
-      .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    a:focus-visible {
+      outline: 2px solid rgba(205,199,255,.96);
+      outline-offset: 4px;
+      border-radius: 999px;
     }
-    @media (max-width: 780px) {
-      body { padding-left: 20px; padding-right: 20px; }
-      .projects { grid-template-columns: 1fr; gap: 13px; max-width: 520px; margin: 0 auto; }
-      .glass { min-height: 0; padding: 23px; border-radius: 25px; }
-      .mark { width: 47px; height: 47px; border-radius: 16px; font-size: 21px; }
-      .copy { margin-top: 30px; }
-      h2 { font-size: 25px; }
-      .actions { margin-top: 19px; }
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    @media (max-width: 360px) {
-      body { padding-left: 14px; padding-right: 14px; }
-      .glass { padding: 20px; }
+    @media (min-width: 1500px) {
+      .stage { width: min(100%, 1000px); }
+      .project { min-height: 300px; padding: 31px 32px 27px; }
+    }
+    @media (max-width: 640px) {
+      body {
+        padding: max(22px, env(safe-area-inset-top)) max(17px, env(safe-area-inset-right)) max(22px, env(safe-area-inset-bottom)) max(17px, env(safe-area-inset-left));
+        place-items: start center;
+      }
+      .stage { margin: auto; }
+      .projects { grid-template-columns: 1fr; gap: 13px; max-width: 480px; margin: 0 auto; }
+      .project { min-height: 220px; padding: 22px 23px 20px; border-radius: 24px; }
+      .mark { width: 46px; height: 46px; border-radius: 15px; font-size: 21px; }
+      .copy { padding-top: 25px; }
+      h2 { font-size: 26px; }
+      .description { min-height: 0; }
+      .actions { margin-top: 17px; padding-top: 14px; }
+    }
+    @media (max-width: 350px) {
+      body { padding-left: 13px; padding-right: 13px; }
+      .project { padding: 19px; }
       .actions { gap: 8px; }
       .open { padding: 0 13px; }
       .social { font-size: 10px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { transition: none !important; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
     }
     @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-      .glass { background: rgba(28,30,39,.94); }
+      .project { background: rgba(28,30,39,.96); }
+      .mark, .open { background: rgba(255,255,255,.12); }
     }
   </style>
 </head>
 <body>
-  <main class="stage" aria-label="Layihələr">
-    <section class="projects">
-      <article class="glass million">
+  <main class="stage" aria-label="M. Projects portfolio">
+    <section class="projects" aria-label="Layihələr">
+      <article class="project millionchu">
         <div class="mark" aria-hidden="true">₼</div>
         <div class="copy">
           <h2>Milyonchu</h2>
-          <p class="description">Şəxsi maliyyə və investisiya platforması.</p>
+          <p class="description">Maliyyə, investisiya, texnologiya və biznes üzrə araşdırma platforması.</p>
         </div>
         <div class="actions">
-          <a class="open" href="https://milyonchu.pages.dev" target="_blank" rel="noopener noreferrer">Aç <span>↗</span></a>
-          <a class="social" href="https://www.instagram.com/milyonchu/" target="_blank" rel="noopener noreferrer">@milyonchu</a>
+          <a class="open" href="https://milyonchu.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="Milyonchu saytını aç">Aç <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="social" href="https://www.instagram.com/milyonchu/" target="_blank" rel="noopener noreferrer" aria-label="Milyonchu Instagram səhifəsi">@milyonchu</a>
         </div>
       </article>
 
-      <article class="glass onedrop">
+      <article class="project onedrop">
         <div class="mark" aria-hidden="true">◉</div>
         <div class="copy">
           <h2>ONEDROP</h2>
-          <p class="description">ONEDROP onlayn mağazası.</p>
+          <p class="description">Minimalist geyim brendi. Məhdud buraxılışlar və düşünülmüş detallar.</p>
         </div>
         <div class="actions">
-          <a class="open" href="https://shoponedrop.pages.dev" target="_blank" rel="noopener noreferrer">Aç <span>↗</span></a>
-          <a class="social" href="https://www.instagram.com/onedrop.az/" target="_blank" rel="noopener noreferrer">@onedrop.az</a>
+          <a class="open" href="https://shoponedrop.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="ONEDROP mağazasını aç">Aç <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="social" href="https://www.instagram.com/onedrop.az/" target="_blank" rel="noopener noreferrer" aria-label="ONEDROP Instagram səhifəsi">@onedrop.az</a>
         </div>
       </article>
 
-      <article class="glass airan">
+      <article class="project airan">
         <div class="mark" aria-hidden="true">⌘</div>
         <div class="copy">
           <h2>Airan Lab</h2>
-          <p class="description">Süni intellekt üzrə təhsil platforması.</p>
+          <p class="description">Süni intellekti praktik bacarığa və real layihələrə çevirən təhsil platforması.</p>
         </div>
         <div class="actions">
-          <a class="open" href="https://airanlab.pages.dev" target="_blank" rel="noopener noreferrer">Aç <span>↗</span></a>
-          <a class="social" href="https://www.instagram.com/airan.lab/" target="_blank" rel="noopener noreferrer">@airan.lab</a>
+          <a class="open" href="https://airanlab.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="Airan Lab platformasını aç">Aç <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="social" href="https://www.instagram.com/airan.lab/" target="_blank" rel="noopener noreferrer" aria-label="Airan Lab Instagram səhifəsi">@airan.lab</a>
         </div>
       </article>
 
-      <article class="glass roguelike">
+      <article class="project roguelike">
         <div class="mark" aria-hidden="true">◈</div>
         <div class="copy">
           <h2>Roguelike</h2>
-          <p class="description">Roguelike oyun layihəsi.</p>
+          <p class="description">Retro arcade atmosferli kofeşop. Hər gəliş yeni run.</p>
         </div>
         <div class="actions">
-          <a class="open" href="https://rlb.pages.dev" target="_blank" rel="noopener noreferrer">Aç <span>↗</span></a>
-          <a class="social" href="https://www.instagram.com/rougelikebaku/" target="_blank" rel="noopener noreferrer">@rougelikebaku</a>
+          <a class="open" href="https://rlb.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="Roguelike kofeşop layihəsini aç">Aç <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="social" href="https://www.instagram.com/rougelikebaku/" target="_blank" rel="noopener noreferrer" aria-label="Roguelike Instagram səhifəsi">@rougelikebaku</a>
         </div>
       </article>
     </section>
