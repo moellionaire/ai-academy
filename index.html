@@ -1,113 +1,183 @@
 <!doctype html>
 <html lang="az">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#16101f"><link rel="icon" type="image/svg+xml" href="/assets/airan-mark.svg">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080a13"><link rel="icon" type="image/svg+xml" href="/assets/airan-mark.svg">
 <meta name="description" content="AIRAN — süni intellekti real bacarığa, real bacarığı real məhsula çevir.">
 <title>AIRAN — Intelligence, Applied.</title><meta name="claude:search" content="AIRAN is an Azerbaijani-language AI course website. Visitors browse five programs and their modules, the learning method and common questions. Dark minimalist glass style.">
 
-<style>:root{color-scheme:dark;box-sizing:border-box;--bg:#16101f;--text:#f4f5ff;--muted:#b4b7d4;--a:#7ee8d6;--b:#9d9bff;--c:#ffb8a3;--edge:#ffffff1f;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--text);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-body::before,body::after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none}
-body::before{background:radial-gradient(circle at 75% 25%,#6c63ff55,transparent 32%),radial-gradient(circle at 22% 55%,#1fb6a640,transparent 30%),radial-gradient(circle at 70% 82%,#ff8fa31f,transparent 28%);animation:aurora 24s ease-in-out infinite alternate}
-body::after{background-image:radial-gradient(1px 1px at 20px 30px,#fff8,transparent),radial-gradient(1px 1px at 90px 120px,#fff5,transparent),radial-gradient(1.5px 1.5px at 160px 70px,#bcd8,transparent);background-size:190px 170px;opacity:.5}
-@keyframes aurora{to{transform:translate3d(-6%,4%,0) rotate(8deg)}}
-a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--a);outline-offset:3px}::selection{background:#9d9bff66}
-.wrap{width:min(1040px,100% - 32px);margin:auto}h1,h2,h3,p{margin:0 0 12px;text-wrap:balance;overflow-wrap:break-word}h1{font-size:clamp(46px,11vw,104px);font-weight:800;line-height:1.02;letter-spacing:-.045em}h2{font-size:clamp(32px,6vw,54px);font-weight:750;line-height:1.12;letter-spacing:-.03em}h3{font-size:22px;line-height:1.2}em{font-style:normal}
-h1 em,h2 em{background:linear-gradient(100deg,var(--a),var(--b) 60%,var(--c));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}p,.answer{color:var(--muted)}
-.header,.filters,.sheet,.picker,.course,.principles article,.step,.project,.faq article,.manifesto,.contact{background:linear-gradient(150deg,#ffffff14,#ffffff05 60%);border:1px solid var(--edge);box-shadow:inset 0 1px #ffffff1f,0 20px 50px -30px #000;-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5)}
-.header{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:10;margin:8px auto;width:min(1040px,100% - 24px);min-height:58px;border-radius:29px;padding:6px 10px 6px 22px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.16em}.brand::before{content:none}.brand-mark{display:block;flex:0 0 28px;width:28px;height:28px;object-fit:contain}
-nav{display:flex;gap:28px;padding-right:14px;font-size:14px;color:var(--muted)}nav a:hover{color:var(--text)}.menu{display:none;background:none;border:0;width:44px;height:44px;font-size:21px}
-.hero{padding:88px 0 72px;text-align:center}.hero>p{font-size:19px;margin-top:22px}
-.picker{max-width:700px;margin:48px auto 0;border-radius:32px;padding:26px 18px}.picker b{display:block;margin-bottom:18px;font-size:20px}.picker div{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.picker button,.open,.filter{border-radius:99px;border:1px solid var(--edge);background:#ffffff0d;min-height:46px;padding:0 18px;transition:transform .2s,background .2s,border-color .2s}.picker button:hover,.open:hover{background:#ffffff1c;border-color:#9d9bff88;transform:translateY(-2px)}button:active{transform:scale(.97)}
-.section{padding:64px 0}.heading>p,.methodgrid>div>p,.introgrid p{max-width:540px}
-.filters{display:flex;gap:4px;width:fit-content;max-width:100%;overflow-x:auto;padding:5px;margin:28px 0 8px;border-radius:99px}.filter{flex-shrink:0;border:0;background:none;font-size:14px}.filter.active{background:var(--text);color:var(--bg);font-weight:600}
-.courses,.principles,.steps,.projectgrid,.faq{display:grid;gap:14px;margin-top:24px}.courses{grid-template-columns:repeat(6,1fr)}
-.course{--h:var(--a);grid-column:span 2;display:flex;flex-direction:column;align-items:flex-start;min-height:260px;padding:24px;border-radius:30px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s}.course:nth-child(-n+2){grid-column:span 3}.course[hidden]{display:none}
-.course:nth-child(2),.course:nth-child(4){--h:var(--b)}.course:nth-child(3),.course:nth-child(5){--h:var(--c)}
-.course::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(260px circle at var(--x,85%) var(--y,0%),color-mix(in srgb,var(--h) 26%,transparent),transparent 70%)}.course:hover{transform:translateY(-4px);border-color:var(--h)}
-.course::before{content:"✦";font-size:54px;line-height:1;margin-bottom:auto;color:var(--h);text-shadow:0 0 28px var(--h)}.course[data-id=automation]::before{content:"⚡︎"}.course[data-id=data]::before{content:"◈"}.course[data-id=engineering]::before{content:"⌘"}.course[data-id=creative]::before{content:"✺"}
-.course p{display:none}.course h3{font-size:25px;margin:8px 0 16px}.meta{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:24px;font-size:12px;letter-spacing:.04em;color:var(--muted)}.open{position:relative;z-index:1}
-.notice,.disclaimer{font-size:13px;margin-top:18px}
-.principles,.steps,.projectgrid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.principles article,.step,.project{border-radius:28px;padding:26px}.principles h3,.step h3{font-size:27px}.principles p,.step p{margin:0;font-size:15px}
-.step>span{display:grid;place-items:center;width:44px;height:44px;margin-bottom:28px;border-radius:50%;border:1px solid #7ee8d677;color:var(--a);box-shadow:0 0 24px #7ee8d633;font-size:14px}
-.window div{padding:11px 0;border-bottom:1px solid var(--edge);font-size:14px;color:var(--muted)}.window b{color:var(--a);margin-right:10px}.project h3{margin:16px 0 0}
-.manifesto{margin-block:40px;padding:56px 24px;border-radius:40px;text-align:center;font-size:clamp(24px,4vw,36px);line-height:1.35;font-weight:700}.manifesto p{color:var(--text);margin:0}.manifesto em{color:var(--a)}
-.faq{gap:10px}.faq article{border-radius:22px}.faq button{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;padding:20px 22px;border:0;background:none;text-align:left}.faq button b{color:var(--b);font-size:22px;transition:transform .25s}.faq .open button b{transform:rotate(45deg)}.answer{display:none;padding:0 22px 20px;font-size:15px}.faq .open .answer{display:block}
-.contact{margin-top:64px;margin-bottom:40px;padding:56px 22px;border-radius:40px;text-align:center}.email{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.email input{min-width:0;padding:12px 18px;border-radius:99px;border:1px solid var(--edge);background:#ffffff0a}
-.btn,.email button{display:inline-block;border:0;border-radius:99px;padding:13px 26px;background:linear-gradient(100deg,var(--a),var(--b));color:#0b0d1f;font-weight:700;box-shadow:0 10px 30px -10px #9d9bff}
-.footer{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:28px 0;border-top:1px solid var(--edge);font-size:13px;color:var(--muted)}
-.sheet{color:var(--text);width:min(560px,100% - 24px);max-height:85dvh;padding:28px;border-radius:32px;background:#151836ee}.sheet[open]{animation:rise .3s ease-out}.sheet::backdrop{background:#04050dbb;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}@keyframes rise{from{opacity:0;transform:translateY(24px)}}
-.close{float:right;width:44px;height:44px;border-radius:50%;border:1px solid var(--edge);background:#ffffff0d;font-size:24px}.modules{margin:20px 0}.module{padding:12px 0;border-bottom:1px solid var(--edge);font-size:15px}.module b{margin-right:12px;color:var(--a)}
-@media(max-width:700px){.menu{display:block}nav{display:none;width:100%;flex-direction:column;gap:0;font-size:16px}nav.show{display:flex}nav a{padding:11px 0}.hero{padding:48px 0 32px}.section{padding:44px 0}.courses{grid-template-columns:1fr 1fr}.course,.course:nth-child(n){grid-column:span 1;min-height:220px;padding:18px}.course:first-child{grid-column:1/-1}.course h3{font-size:20px}}
-@media(max-width:360px){.course:nth-child(n){grid-column:1/-1}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(prefers-reduced-transparency:reduce){.header,.sheet{background:#151836;-webkit-backdrop-filter:none;backdrop-filter:none}}@media(max-width:480px){.filters{width:100%;gap:0}.filter{flex:1 1 auto;padding:0 6px;font-size:13px}}.badge{display:inline-block;margin-bottom:20px;padding:8px 16px;border:1px solid var(--edge);border-radius:99px;background:#ffffff0d;font-size:14px}:root{--bg:#16101f;--muted:#cdbdcf;--a:#ffd08a;--b:#f49ab0;--c:#ffb48f}
-body::before{background:radial-gradient(circle at 78% 22%,#ff8a6b42,transparent 34%),radial-gradient(circle at 15% 55%,#d8649a30,transparent 32%),radial-gradient(circle at 70% 85%,#ffc46b24,transparent 30%)}
-.sheet{background:#231833f2}.btn,.email button{box-shadow:0 10px 30px -12px #ffb48f}h1{font-size:clamp(44px,6.4vw,76px)}
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center;text-align:left;padding-top:56px}.hero .picker{grid-column:1/-1;text-align:center;margin-top:24px}.heroart{width:100%;height:auto;animation:lift 7s ease-in-out infinite}@keyframes lift{50%{translate:0 -10px}}
-.course::before{content:none!important}.art{width:100%;max-width:300px;height:auto;align-self:center;margin-bottom:auto;transition:transform .4s}.course:hover .art{transform:scale(1.06)}
-@media(max-width:700px){.hero{grid-template-columns:1fr;text-align:center;padding-top:32px}}.lang{display:flex;margin-left:auto;gap:2px}.lang button{border:0;background:none;border-radius:99px;min-width:36px;min-height:36px;font-size:12px;font-weight:600;color:var(--muted)}.lang button[aria-pressed=true]{background:var(--text);color:var(--bg)}nav{margin-left:auto}nav+.lang{margin-left:0}@media(max-width:700px){.header{padding-left:16px}.brand{font-size:15px}nav{order:2}.lang{margin-right:4px}}
-/* AIRAN / applied intelligence visual system */
-:root{--bg:#120f19;--text:#f7f3ee;--muted:#c9bdc6;--a:#ffd08a;--b:#c4b2ff;--c:#ff9d87;--edge:#ffffff25;}
-body{background:#120f19;font-size:17px;}
-body::before{background:radial-gradient(ellipse at 78% 16%,#a58bff42,transparent 34%),radial-gradient(ellipse at 12% 48%,#ff9d8730,transparent 34%),radial-gradient(ellipse at 70% 90%,#ffd08a20,transparent 34%);}
-.header{width:min(1180px,calc(100% - 36px));min-height:66px;padding:7px 12px 7px 24px;border-radius:22px;background:#17131de0;border-color:#ffffff25;box-shadow:0 18px 60px #0006;}
-.brand{letter-spacing:.2em;font-size:15px;}
-.brand-mark{width:32px;height:32px;}
-nav{gap:clamp(16px,2.5vw,34px);}
-nav a{font-size:13px;transition:color .25s;}
-nav a:hover{color:var(--a);}
-.hero{width:min(1180px,100% - 48px);min-height:680px;padding:clamp(66px,8vw,112px) 0 72px;grid-template-columns:1.02fr .98fr;gap:clamp(24px,5vw,70px);align-items:center;text-align:left;}
-.hero>div:first-child{max-width:620px;}
-.hero h1{font-size:clamp(62px,8.5vw,112px);line-height:.94;letter-spacing:-.075em;}
-.hero h1 em{background:linear-gradient(105deg,#ffd08a,#ff9d87 50%,#c4b2ff);-webkit-background-clip:text;background-clip:text;}
-.hero>p{font-size:clamp(17px,1.8vw,21px);max-width:460px;line-height:1.7;}
-.heroart{max-width:540px;filter:drop-shadow(0 32px 42px #0008);animation:lift 8s ease-in-out infinite;}
-.badge{border-color:#ffd08a55;background:#ffd08a12;color:#ffe0ae;letter-spacing:.04em;padding:9px 17px;}
-.picker{grid-column:1/-1;width:100%;max-width:900px;margin:30px auto 0;padding:22px 24px;border-radius:26px;background:linear-gradient(145deg,#ffffff18,#ffffff08);box-shadow:inset 0 1px #ffffff24,0 22px 60px #0004;}
-.picker b{font-size:16px;letter-spacing:.02em;}
-.picker button{min-height:48px;border-color:#ffffff28;background:#ffffff0a;font-size:14px;}
-.picker button:hover{background:#ffd08a20;border-color:#ffd08a99;}
-.section{width:min(1180px,100% - 48px);padding:clamp(68px,8vw,104px) 0;}
-.introgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:end;}
-.introgrid h2{font-size:clamp(38px,5.5vw,68px);line-height:1.05;letter-spacing:-.065em;}
-.introgrid p{font-size:16px;line-height:1.9;}
-.principles{gap:16px;margin-top:42px;}
-.principles article{min-height:190px;border-radius:24px;padding:28px;background:linear-gradient(145deg,#ffffff15,#ffffff06);transition:transform .3s,border-color .3s;}
-.principles article:hover{transform:translateY(-5px);border-color:#ffd08a77;}
-.principles h3{font-size:24px;color:#ffd08a;}
-.heading{display:flex;justify-content:space-between;align-items:end;gap:32px;}
-.heading h2{font-size:clamp(40px,5.6vw,68px);letter-spacing:-.065em;}
-.heading>p{max-width:420px;line-height:1.8;}
-.filters{background:#ffffff0b;border-color:#ffffff22;}
-.filter{padding-inline:18px;}
-.filter.active{background:#ffd08a;color:#1b1520;}
-.courses{gap:16px;}
-.course,.course:nth-child(-n+2){border-radius:26px;min-height:300px;padding:28px;background:linear-gradient(145deg,#ffffff17,#ffffff07);box-shadow:inset 0 1px #ffffff1d,0 24px 55px -35px #000;}
-.course:hover{transform:translateY(-6px);box-shadow:0 28px 60px -34px #000;}
-.course h3{font-size:clamp(21px,2vw,27px);letter-spacing:-.045em;}
-.course .meta{margin-top:20px;}
-.open{border-color:#ffd08a66;background:#ffd08a14;color:#ffe0ae;}
-.open:hover{background:#ffd08a;color:#1b1520;}
-.principles article,.step,.project,.faq article{border-radius:24px;}
-.step,.project{background:linear-gradient(145deg,#ffffff15,#ffffff06);transition:transform .3s,border-color .3s;}
-.step:hover,.project:hover{transform:translateY(-4px);border-color:#c4b2ff77;}
-.manifesto{border-radius:30px;background:linear-gradient(125deg,#ffd08a1b,#c4b2ff18);border-color:#ffffff2b;padding:clamp(38px,6vw,72px) 28px;}
-.contact{border-radius:30px;background:linear-gradient(135deg,#241b29,#171321);border-color:#ffd08a35;}
-.btn,.email button{background:linear-gradient(110deg,#ffd08a,#ff9d87);color:#241723;box-shadow:0 12px 34px #ff9d8730;}
-.sheet{border-radius:28px;border-color:#ffffff32;}
-@media(max-width:700px){.hero{width:min(100% - 36px,520px);min-height:0;grid-template-columns:1fr;text-align:center;padding:50px 0 36px;gap:18px}.hero>div:first-child{margin:auto}.heroart{width:min(100%,420px);margin:auto}.picker{padding:20px 14px}.picker button{flex:1 1 45%;font-size:13px}.section{width:calc(100% - 36px);padding:58px 0}.introgrid{grid-template-columns:1fr;gap:18px}.heading{display:block}.heading>p{margin-top:18px}.course,.course:nth-child(-n+2){min-height:240px;padding:20px}.principles article{min-height:0}}
-@media(prefers-reduced-motion:reduce){.heroart{animation:none}}
-</style>
-</head>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;550;600;700;750&amp;display=swap" rel="stylesheet">
+<style>/* AIRAN — refraction */
+:root{color-scheme:dark;--bg:#080a13;--text:#f7f8ff;--muted:#b1b6d0;--edge:#e1e6ff25;--ice:#a6edff;--violet:#b9b3ff;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace;scroll-behavior:smooth;scroll-padding-top:104px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body:before{content:"";position:absolute;pointer-events:none;inset:0 0 auto;height:min(1200px,120vh);background:radial-gradient(ellipse 48% 62% at 78% 33%,#343c8c70,transparent),radial-gradient(ellipse 55% 60% at 45% -22%,#39336e67,transparent);z-index:-1}
+body:has(dialog[open]){overflow:hidden}
+::selection{background:#adbbff;color:#080a13}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+a,button{touch-action:manipulation;transition:background .22s,color .22s,border-color .22s,transform .22s}
+:focus-visible{outline:2px solid var(--ice);outline-offset:5px}
+h1,h2,h3,p{margin:0;text-wrap:pretty}
+h1,h2,h3{line-height:1.07;font-weight:550;letter-spacing:-.055em}
+h2{font-size:clamp(35px,4.2vw,64px);text-wrap:balance}
+h3{font-size:clamp(21px,1.9vw,30px)}
+em{font-style:normal;color:var(--violet)}
+p{color:var(--muted);line-height:1.65}
+.wrap,.header{width:min(1240px,88%);margin-inline:auto}
+.header,.sheet,.picker,.contact,.filters{border:1px solid var(--edge);background:linear-gradient(120deg,#e2edff0e,#e6eaff05),#0c0f1da3;box-shadow:inset 0 1px 0 #fff1,0 12px 40px #0002;-webkit-backdrop-filter:blur(26px) saturate(150%);backdrop-filter:blur(26px) saturate(150%)}
+.header{position:sticky;z-index:10;top:12px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px;padding:12px 22px 12px 24px;border-radius:40px;min-height:70px}
+.brand,.lang,nav,.actions,.btn,.badge,.pick-link{display:flex;align-items:center}
+.brand{font-size:19px;font-weight:750;letter-spacing:.21em;gap:10px}
+.brand-mark{width:34px;height:34px;object-fit:contain}
+nav{gap:clamp(14px,2.7vw,42px);font-size:14px;color:#d5d8ef}
+nav a:hover,.pick-link:hover{color:var(--ice)}
+.lang{border:1px solid #ffffff14;border-radius:30px;padding:3px;background:#0002;gap:1px}
+.lang button{min-width:36px;height:32px;padding:0 8px;border-radius:24px;font-size:12px;font-weight:500;color:#bec2db}
+.lang button[aria-pressed=true]{background:linear-gradient(155deg,#ffffff38,#ffffff16);color:white;box-shadow:inset 0 1px 1px #fff5}
+.menu{display:none;font-size:22px}
+.hero{position:relative;isolation:isolate;display:grid;grid-template-columns:1.03fr 1fr;align-items:center;padding:clamp(32px,4.4vw,68px) 0 24px;row-gap:clamp(22px,3.6vw,54px)}
+.lead{position:relative;z-index:1;padding:34px 0}
+.badge{gap:12px;width:fit-content;font-size:13px;font-weight:500;color:#c0c8fb;letter-spacing:.035em}
+.badge:before{content:"";background:linear-gradient(135deg,#b7fbff,#8284f0);width:15px;height:15px;clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%)}
+h1{font-size:clamp(54px,7vw,100px);line-height:1.055;font-weight:550;letter-spacing:-.068em;margin:26px 0 22px}
+h1 em{display:inline-block;padding:0 .1em .07em 0;margin-bottom:-.07em;background:linear-gradient(108deg,#97efff 0%,#a9b7ff 39%,#c7a4ff 72%,#ffd2ef 99%);-webkit-background-clip:text;background-clip:text;color:transparent}
+:lang(ru) h1{font-size:clamp(46px,5.7vw,82px)}
+.lead p{font-size:clamp(16px,1.4vw,20px);max-width:425px;letter-spacing:-.015em}
+.actions{gap:30px;margin-top:34px;flex-wrap:wrap}
+.btn,button.open{display:inline-flex;align-items:center;gap:18px;justify-content:center;padding:15px 24px;border-radius:50px;background:linear-gradient(110deg,#fcffff,#d8deff);color:#101424;font-weight:600;font-size:15px;box-shadow:0 8px 38px -10px #8f92ff6b}
+.btn:hover,button.open:hover{background:var(--ice);transform:translateY(-2px)}
+.btn:after,.pick-link:after,button.open:after{content:"↗︎";font:normal 20px/1 Arial}
+.actions .btn:after{content:"↓"}
+.pick-link{gap:8px;color:#e7eaff;font-size:15px}
+.pick-link:after{font-size:17px;color:var(--violet)}
+.prism{position:relative;aspect-ratio:1.15;display:grid;place-items:center;pointer-events:auto;perspective:960px;min-width:0}
+.prism:before{content:"";position:absolute;inset:-12% -6%;background:radial-gradient(ellipse closest-side,#7f67ea62,#5962d338 55%,transparent);filter:blur(22px)}
+.prism canvas{position:absolute;width:94%;height:auto;rotate:-12deg;filter:drop-shadow(0 14px 40px #4148ce44);transform:rotateX(calc(var(--y,0)*-27deg)) rotateY(calc(var(--x,0)*31deg));transition:transform .85s cubic-bezier(.16,.74,.31,1);animation:levitate 12s ease-in-out infinite}
+@keyframes levitate{0%,100%{translate:0 0;rotate:-12deg}50%{translate:0 -10px;rotate:-3deg}}
+.picker{position:relative;grid-column:1/-1;border-radius:26px;padding:24px 30px 19px;background:linear-gradient(113deg,#dce6ff0e,#eae6ff05 42%,#bcacff12)}
+.picker b{display:block;font-size:16px;font-weight:500;letter-spacing:-.015em;color:#c2c9e6;margin-bottom:18px}
+.picker>div{display:grid;grid-template-columns:repeat(5,1fr);margin-inline:-8px}
+.picker button{display:flex;align-items:center;gap:12px;color:#f0f2ff;text-align:left;min-height:48px;font-size:clamp(13px,1.1vw,16px);font-weight:500;letter-spacing:-.015em;line-height:1.32;padding:8px 10px;border-radius:12px}
+.picker button:hover{background:#fff1;color:#fff;transform:translateY(-3px)}
+.picker svg{color:var(--ice);flex-shrink:0}
+.picker button:nth-child(2) svg{color:var(--violet)}
+.picker button:nth-child(3) svg{color:#fbbae9}
+.picker button:nth-child(4) svg{color:#9fbeff}
+.picker button:nth-child(5) svg{color:#73f1c5}
+.section{padding:clamp(64px,7vw,108px) 0}
+.introgrid,.heading,.methodgrid{display:grid;grid-template-columns:1.15fr .85fr;align-items:end;gap:8%}
+.introgrid h2{font-size:clamp(34px,3.5vw,52px)}
+.introgrid span{color:var(--violet)!important}
+.principles,.courses,.steps,.projectgrid,.faq{display:grid;gap:16px;margin-top:42px}
+.principles{grid-template-columns:repeat(3,1fr)}
+.principles article{padding:28px 28px 0 0;border-top:1px solid var(--edge)}
+.principles h3,.window b{color:var(--ice)}
+.principles article:nth-child(2) h3{color:var(--violet)}
+.principles article:nth-child(3) h3{color:#ffc8e6}
+h3+p,.methodgrid h2+p,.contact h2+p,.sheet h2+p{margin-top:15px}
+.filters{display:flex;gap:4px;max-width:100%;width:fit-content;overflow-x:auto;padding:5px;margin-top:38px;border-radius:60px;scrollbar-width:none}
+.filter{flex-shrink:0;padding:10px 20px;font-size:14px;border-radius:32px}
+.filter.active{background:#e3e8ff;color:#0c1020}
+.courses{grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));margin-top:24px}
+.course,.project,.manifesto{border:1px solid var(--edge);border-radius:26px;padding:30px;background:linear-gradient(130deg,#b2bdf916,#b2bdf903);position:relative;overflow:hidden}
+.course{display:flex;align-items:flex-start;flex-direction:column;transition:transform .3s,border-color .3s}
+.course[hidden],.answer{display:none}
+.course:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(300px circle at var(--x,70%) var(--y,20%),#8e98ff26,transparent)}
+.course:hover{transform:translateY(-4px);border-color:#afa6ff70}
+.art{height:128px;width:100%;margin-bottom:28px;filter:hue-rotate(-48deg) saturate(.8)}
+.meta{display:flex;gap:16px;font:11px var(--mono);color:#bfc6f4;letter-spacing:.04em;margin-bottom:14px}
+.course p{font-size:15px;margin-bottom:22px}
+button.open{margin-top:auto;background:#ffffff0e;box-shadow:none;border:1px solid var(--edge);color:var(--text);padding:11px 18px}
+button.open:hover{color:#0a0e18}
+.notice,.disclaimer{font-size:13px;margin-top:22px}
+.methodgrid{align-items:start;grid-template-columns:.8fr 1.2fr}
+.steps{margin:0}
+.step{display:flex;gap:28px;padding:20px 0;border-top:1px solid var(--edge)}
+.step>span,.module b{font:14px var(--mono);color:var(--ice);padding-top:4px}
+.step h3{font-size:24px}
+.step p{margin-top:6px}
+.projectgrid{grid-template-columns:1fr 1fr}
+.projectart{display:grid;align-items:center;min-height:180px;margin-bottom:28px}
+.window{font:13px/1.5 var(--mono);color:#cbccdf}
+.window div{padding:12px;border-bottom:1px solid var(--edge)}
+.window b{margin-right:12px}
+.manifesto{text-align:center;padding:clamp(38px,7vw,90px);font-size:clamp(24px,3.4vw,48px);letter-spacing:-.04em;line-height:1.18}
+.manifesto p{line-height:inherit;color:var(--text);text-wrap:balance}
+.faq{gap:0}
+.faq article{border-top:1px solid var(--edge);border-radius:0;display:block;padding:0;background:none;border-width:1px 0 0;margin:0}
+.faq button{display:flex;align-items:center;justify-content:space-between;gap:25px;width:100%;padding:26px 0;font-size:clamp(18px,2vw,25px);letter-spacing:-.03em;text-align:left}
+.faq article.open .answer{display:block;margin:0 0 26px;max-width:750px;color:var(--muted)}
+.faq article.open button b{transform:rotate(45deg)}
+.contact{text-align:center;padding:clamp(38px,7vw,110px) 22px;border-radius:32px;background:radial-gradient(ellipse at 50% 125%,#6651f487,transparent 65%),#111323}
+.contact .btn,.sheet .btn{margin-top:28px}
+.footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;color:var(--muted);padding:36px 0;font-size:14px}
+.sheet{width:min(92%,580px);padding:34px;background:#111525f7;color:var(--text);max-height:86dvh;border-radius:26px;overscroll-behavior:contain}
+.sheet::backdrop{background:#030510ab;backdrop-filter:blur(10px)}
+.sheet h2{font-size:34px;letter-spacing:-.04em}
+.close{width:40px;height:40px;float:right;background:#fff1;border-radius:50%;font-size:24px;line-height:1;margin-left:10px}
+.modules{margin-top:22px}
+.module{display:flex;gap:14px;padding:13px 0;border-top:1px solid var(--edge)}
+.module b{min-width:20px}
+@media(max-width:980px){
+.wrap,.header{width:92%}
+.header{padding:10px 14px;gap:10px}
+nav{gap:12px;font-size:13px}
+.picker>div{grid-template-columns:repeat(3,1fr);gap:8px}
+.actions{gap:14px}
+.prism canvas{width:102%}
+:lang(ru) .actions{gap:16px}
+}
+@media(max-width:800px){
+.header{flex-wrap:wrap;min-height:58px;border-radius:26px;margin-top:12px;top:8px;padding:8px 12px 8px 16px}
+.menu{display:block;width:34px;height:38px;padding:0}
+.lang{margin-left:auto}
+nav{display:none;order:2;width:100%;flex-direction:column;align-items:stretch;padding:4px 12px 12px;gap:0}
+nav.show{display:flex}nav a{padding:11px 0;font-size:16px}
+.introgrid,.heading,.methodgrid{grid-template-columns:1fr;gap:22px}
+.hero{grid-template-columns:1fr;text-align:center;row-gap:8px;padding-top:34px}
+.lead{padding:18px 0 4px}
+.actions{justify-content:center;gap:24px;margin-top:23px}
+.badge,.lead p{margin-inline:auto}
+h1{font-size:clamp(48px,12vw,78px);margin:18px 0}
+:lang(ru) h1{font-size:clamp(38px,10.4vw,66px)}
+.prism{width:min(85%,390px);margin:26px auto;aspect-ratio:1.11}
+.prism canvas{width:94%}
+.picker{text-align:left;padding:20px}
+.picker>div{grid-template-columns:1fr 1fr;gap:8px}
+.picker b{margin-bottom:12px}
+.picker button{font-size:14px}
+.principles,.projectgrid{grid-template-columns:1fr}
+.principles{gap:26px}
+}
+@media(max-width:530px){
+.brand{font-size:15px;gap:7px}.brand-mark{width:27px;height:27px}.lang button{min-width:30px;padding:0 6px}
+.header{gap:6px}.actions{gap:18px}.btn{padding:14px 18px;gap:10px}.lead p{max-width:320px}
+.picker>div{grid-template-columns:1fr;gap:0}
+.picker button{padding-block:13px;border-top:1px solid #fff1;border-radius:0;font-size:15px}
+.picker button:after{content:"↗︎";margin-left:auto;color:#b9c4e4}
+.sheet,.course,.project{padding:22px}
+.filter{padding:10px 14px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+.pick-link:after,.picker button:after,button.open:after{display:inline-block;content:"";width:13px;height:13px;background:currentColor;clip-path:polygon(12% 0,100% 0,100% 88%,88% 88%,88% 21%,9% 100%,0 91%,79% 12%,12% 12%)}
+@media(min-width:531px){.picker button:after{display:none}}
+@media(max-width:359px){.actions{gap:14px}.btn,.pick-link{font-size:13px}.header{padding-left:10px}.lang button{min-width:26px}}
+main{overflow:clip}.hero,.lead,.prism{min-width:0}
+</style></head>
 <body>
 <header class="header"><a class="brand" href="#top"><img class="brand-mark" src="/assets/airan-mark.svg" alt="" width="24" height="24"><span>AIRAN</span></a><nav id="nav"><a href="#programs">Proqramlar</a><a href="#method">Təhsil modeli</a><a href="#projects">Layihələr</a><a href="#about">Akademiya</a></nav><div class="lang" role="group" aria-label="Language"><button data-lang="az" lang="az">AZ</button><button data-lang="en" lang="en">EN</button><button data-lang="ru" lang="ru">RU</button></div><button class="menu" id="menu" aria-label="Menyu" aria-expanded="false" aria-controls="nav">☰</button></header>
 <main id="top">
-<section class="hero wrap"><div><span class="badge">Gənclər üçün AI kursu</span><h1>AI ilə danışma.<br><em>Nəsə qur.</em></h1><p>Süni intellekti öyrən, öz layihəni yarat.</p></div><svg class="heroart" viewBox="0 0 500 350" role="img" aria-label="Noutbukda AI ilə söhbət"><circle cx="260" cy="200" r="170" fill="#ffb48f" opacity="0.1"/><circle cx="330" cy="110" r="90" fill="#b7a2ff" opacity="0.12"/><rect x="105" y="85" width="320" height="215" rx="22" fill="#3b2a4e" opacity="1"/><rect x="119" y="99" width="292" height="187" rx="12" fill="#1c1328" opacity="1"/><rect x="139" y="120" width="170" height="40" rx="20" fill="#fff4ec" opacity="1"/><path d="M160 140h110" fill="none" stroke="#b7a2ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="220" y="174" width="170" height="40" rx="20" fill="#ffb48f" opacity="1"/><path d="M240 194h110" fill="none" stroke="#2a1d38" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="139" y="228" width="120" height="40" rx="20" fill="#fff4ec" opacity="1"/><path d="M160 248h64" fill="none" stroke="#f49ab0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 300H460Q455 326 420 326H110Q75 326 70 300Z" fill="#d9c4d6"/><rect x="225" y="300" width="80" height="8" rx="4" fill="#a88fa9" opacity="1"/><rect x="30" y="190" width="110" height="84" rx="20" fill="#ffd08a" opacity="1"/><path d="M62 232l16 16 32-34" fill="none" stroke="#2a1d38" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="440" cy="80" r="40" fill="#f49ab0" opacity="1"/><path d="M430 62l28 18-28 18Z" fill="#fff4ec"/><path d="M90 56Q90 80 114 80Q90 80 90 104Q90 80 66 80Q90 80 90 56Z" fill="#ffd08a"/><path d="M455 196Q455 210 469 210Q455 210 455 224Q455 210 441 210Q455 210 455 196Z" fill="#b7a2ff"/><path d="M300 34Q300 45 311 45Q300 45 300 56Q300 45 289 45Q300 45 300 34Z" fill="#ffb48f"/></svg><div class="picker"><b>Sən nə etmək istəyirsən?</b><div><button data-pick="foundations">Sıfırdan başlayıram</button><button data-pick="automation">İşləri avtomatlaşdırım</button><button data-pick="data">Data ilə işləyim</button><button data-pick="engineering">AI tətbiqi qurum</button><button data-pick="creative">Video və dizayn edim</button></div></div></section>
+<section class="hero wrap"><div class="lead">
+<span class="badge">Gənclər üçün AI kursu</span>
+<h1>AI ilə öyrən.<br><em>Layihə qur.</em></h1>
+<p>İlk sorğudan öz AI tətbiqinə qədər. Beş proqramdan sənə uyğun olanı seç.</p>
+<div class="actions"><a href="#programs" class="btn">Proqramlara bax</a><a href="/student.html" class="pick-link">Şəxsi kabinet</a></div>
+</div><div class="prism" aria-hidden="true"><canvas id="glass"></canvas></div>
+<div class="picker"><b>Sən nə etmək istəyirsən?</b><div><button data-pick="foundations"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M12 3 2 8l10 5 10-5-10-5ZM5 10v6q7 6 14 0v-6m3-2v7"/></svg>Sıfırdan başlayıram</button><button data-pick="automation"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M8 6h9v5M7 13v5h9M3 3h5v5H3zM16 16h5v5h-5zM14 11l3 3 3-3"/></svg>İşləri avtomatlaşdırım</button><button data-pick="data"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M3 20h18M5 16v-5m7 5V4m7 12V8"/></svg>Data ilə işləyim</button><button data-pick="engineering"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg>AI tətbiqi qurum</button><button data-pick="creative"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M10 3Q10 12 1 12Q10 12 10 21Q10 12 19 12Q10 12 10 3ZM19 2v6M16 5h6"/></svg>Video və dizayn edim</button></div></div></section>
 
-<section class="section wrap" id="about"><div class="introgrid"><h2>AI haqqında danışmaq asandır.<br><span style="color:#78838f">Onunla nəsə qurmaq</span> fərq yaradır.</h2><p>AIRAN texnologiyanı praktik bacarığa çevirən təhsil platformasıdır. Məqsədimiz alət siyahısı əzbərlətmək deyil, düşünməyi, qurmağı və nəticə əldə etməyi öyrətməkdir.</p></div><div class="principles"><article><h3>Understand</h3><p>Texnologiyanın necə işlədiyini və harada fayda verdiyini anla.</p></article><article><h3>Apply</h3><p>Bilikləri real iş axınlarına və konkret problemlərə tətbiq et.</p></article><article><h3>Create</h3><p>Portfolioya daxil edə biləcəyin işlək layihələr ortaya çıxar.</p></article></div></section>
+<section class="section wrap" id="about"><div class="introgrid"><h2>AI haqqında danışmaq asandır.<br><span style="color:#78838f">Onunla nəsə qurmaq</span> fərq yaradır.</h2><p>AIRAN texnologiyanı praktik bacarığa çevirən təhsil platformasıdır. Məqsədimiz alət siyahısı əzbərlətmək deyil, düşünməyi, qurmağı və nəticə əldə etməyi öyrətməkdir.</p></div><div class="principles"><article><h3>Anla</h3><p>Texnologiyanın necə işlədiyini və harada fayda verdiyini anla.</p></article><article><h3>Tətbiq et</h3><p>Bilikləri real iş axınlarına və konkret problemlərə tətbiq et.</p></article><article><h3>Yarat</h3><p>Portfolioya daxil edə biləcəyin işlək layihələr ortaya çıxar.</p></article></div></section>
 <section class="section wrap" id="programs"><div class="heading"><div><h2>Bacarıq istiqamətini <em>seç.</em></h2></div><p>İlk addımdan ixtisaslaşmaya qədər. Proqramlar mərhələli qurulur və praktiki nəticə ilə tamamlanır.</p></div><div class="filters"><button class="filter active" data-filter="all">Hamısı 05</button><button class="filter" data-filter="foundation">Foundation</button><button class="filter" data-filter="professional">Professional</button><button class="filter" data-filter="specialist">Specialist</button></div><div class="courses" id="courses">
 <article class="course" data-level="foundation" data-id="foundations"><svg class="art" viewBox="0 0 240 130" role="img" aria-label="Açıq kitab"><circle cx="120" cy="65" r="55" fill="#ffd08a" opacity="0.14"/><path d="M120 45Q90 28 52 38V100Q90 90 120 106Z" fill="#fff4ec"/><path d="M120 45Q150 28 188 38V100Q150 90 120 106Z" fill="#ffb48f"/><path d="M66 55L104 60M66 70L104 75" fill="none" stroke="#b7a2ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M120 8Q120 24 136 24Q120 24 120 40Q120 24 104 24Q120 24 120 8Z" fill="#ffd08a"/><path d="M196 22Q196 30 204 30Q196 30 196 38Q196 30 188 30Q196 30 196 22Z" fill="#f49ab0"/></svg><div class="meta"><span>BAŞLANĞIC SƏVİYYƏ</span><span>6 MODUL</span></div><h3>AI Foundations</h3><p>Süni intellektin əsasları, LLM-lər, prompt düşüncəsi, alətlər və təhlükəsiz istifadə.</p><button class="open" data-open="foundations">Bax</button></article>
 <article class="course" data-level="professional" data-id="automation"><svg class="art" viewBox="0 0 240 130" role="img" aria-label="Bir-birinə bağlı addımlar"><circle cx="120" cy="65" r="55" fill="#b7a2ff" opacity="0.14"/><path d="M55 80C85 80 80 35 120 35S155 90 190 75" fill="none" stroke="#fff4ec" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="30" y="60" width="48" height="40" rx="12" fill="#ffb48f" opacity="1"/><rect x="96" y="15" width="48" height="40" rx="12" fill="#b7a2ff" opacity="1"/><rect x="166" y="55" width="48" height="40" rx="12" fill="#ffd08a" opacity="1"/><path d="M44 80l8 8 14-16M110 35h20M120 25v20M182 75h16l-7-8m7 8l-7 8" fill="none" stroke="#2a1d38" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="meta"><span>PROFESSIONAL</span><span>8 MODUL</span></div><h3>AI Automation</h3><p>API-lər, workflow-lar, no-code və kod əsaslı avtomatlaşdırma, AI agentləri.</p><button class="open" data-open="automation">Bax</button></article>
@@ -115,12 +185,12 @@ nav a:hover{color:var(--a);}
 <article class="course" data-level="specialist" data-id="engineering"><svg class="art" viewBox="0 0 240 130" role="img" aria-label="Kod pəncərəsi"><rect x="36" y="18" width="168" height="96" rx="14" fill="#2a1d38" opacity="1"/><circle cx="52" cy="34" r="4" fill="#f49ab0" opacity="1"/><circle cx="66" cy="34" r="4" fill="#ffd08a" opacity="1"/><circle cx="80" cy="34" r="4" fill="#ffb48f" opacity="1"/><path d="M70 62l-16 14 16 14M170 62l16 14-16 14M132 56l-24 40" fill="none" stroke="#ffb48f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M198 7Q198 20 211 20Q198 20 198 33Q198 20 185 20Q198 20 198 7Z" fill="#b7a2ff"/></svg><div class="meta"><span>İXTİSASLAŞMA</span><span>10 MODUL</span></div><h3>AI Engineering</h3><p>Python, RAG, embeddings, vector database və production-ready AI sistemləri.</p><button class="open" data-open="engineering">Bax</button></article>
 <article class="course" data-level="specialist" data-id="creative"><svg class="art" viewBox="0 0 240 130" role="img" aria-label="Rəsm və fırça"><rect x="48" y="20" width="144" height="94" rx="14" fill="#fff4ec" opacity="1"/><rect x="58" y="30" width="124" height="74" rx="8" fill="#2a1d38" opacity="1"/><circle cx="150" cy="52" r="13" fill="#ffd08a" opacity="1"/><path d="M58 104L100 58L126 86L144 70L182 104Z" fill="#f49ab0"/><path d="M192 100L214 46l12 6-22 54-14 8Z" fill="#ffb48f"/><path d="M34 25Q34 36 45 36Q34 36 34 47Q34 36 23 36Q34 36 34 25Z" fill="#b7a2ff"/></svg><div class="meta"><span>İXTİSASLAŞMA</span><span>7 MODUL</span></div><h3>Creative AI</h3><p>Generativ vizual, video, dizayn sistemləri və yaradıcı istehsal workflow-ları.</p><button class="open" data-open="creative">Bax</button></article></div><p class="notice">● Proqram strukturları ilkin akademik kurikulumdur. Qəbul və tədris tarixləri elan edilməyib.</p></section>
 <section class="section wrap" id="method"><div class="methodgrid"><div><h2>Videoya baxıb<br><em>bitirmirik.</em></h2><p>Hər mərhələdə öyrənilən bilik real tapşırıq, layihə və qiymətləndirmə ilə yoxlanılır.</p></div><div class="steps"><article class="step"><span>01</span><div><h3>Assess</h3><p>Başlanğıc bilik və məqsədlərin müəyyənləşdirilməsi.</p></div></article><article class="step"><span>02</span><div><h3>Learn</h3><p>Strukturlaşdırılmış dərslər, izahlar və yönləndirilmiş praktika.</p></div></article><article class="step"><span>03</span><div><h3>Build</h3><p>Real ssenarilər əsasında fərdi və komanda layihələri.</p></div></article><article class="step"><span>04</span><div><h3>Validate</h3><p>İmtahan, layihə müdafiəsi və bacarıq qiymətləndirməsi.</p></div></article></div></div></section>
-<section class="section wrap" id="projects"><div class="heading"><div><h2>Öyrəndiyini <em>göstər.</em></h2></div><p>Portfolio real bacarığın sübutudur. Hər istiqamət öz layihə standartları ilə tamamlanır.</p></div><div class="projectgrid"><article class="project"><div class="projectart"><div class="window"><div><b>01</b> Incoming request　 RECEIVED</div><div><b>02</b> AI classification　 PROCESSING</div><div><b>03</b> Workflow executed　 DONE</div></div></div><h3>Smart workflow agent</h3></article><article class="project"><h3>Insight dashboard</h3></article></div><p class="disclaimer">Vizual nümunələr konseptual demonstrasiyadır, tələbə işləri və ya real müştəri nəticələri kimi təqdim edilmir.</p></section>
+<section class="section wrap" id="projects"><div class="heading"><div><h2>Öyrəndiyini <em>göstər.</em></h2></div><p>Portfolio real bacarığın sübutudur. Hər istiqamət öz layihə standartları ilə tamamlanır.</p></div><div class="projectgrid"><article class="project"><div class="projectart"><div class="window"><div><b>01</b> Incoming request　 RECEIVED</div><div><b>02</b> AI classification　 PROCESSING</div><div><b>03</b> Workflow executed　 DONE</div></div></div><h3>Smart workflow agent</h3></article><article class="project"><div class="projectart" aria-hidden="true"><svg viewBox="0 0 460 152" fill="none"><defs><linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#9386ff" stop-opacity=".52"/><stop offset="1" stop-color="#9496ff" stop-opacity="0"/></linearGradient></defs><path d="M1 30H459 M1 70H459 M1 110H459" stroke="#ffffff1f" stroke-dasharray="4 4"/><path d="M0 123 57 105 94 89 140 99 207 56 249 66 308 37 355 55 444 12V152H0Z" fill="url(#dusk)"/><path d="M0 123 57 105 94 89 140 99 207 56 249 66 308 37 355 55 444 12" stroke="#bbc2ff" stroke-width="2.4"/><circle cx="444" cy="12" r="5" fill="#b9ecff"/></svg></div><h3>Insight dashboard</h3></article></div><p class="disclaimer">Vizual nümunələr konseptual demonstrasiyadır, tələbə işləri və ya real müştəri nəticələri kimi təqdim edilmir.</p></section>
 <section class="manifesto wrap"><p>AI dövründə üstünlük ən çox aləti tanımaq deyil. <em>Doğru problemi seçmək və işləyən həll qurmaqdır.</em></p></section>
 <section class="section wrap" id="faq"><div class="heading"><div><h2>Sualların <em>cavabları.</em></h2></div><p>Qəbul və tədris prosesi ilə bağlı əsas məlumatlar.</p></div><div class="faq"><article><button aria-expanded="false">AI sahəsində təcrübəm yoxdur. Başlaya bilərəm?<b>+</b></button><div class="answer">Bəli. AI Foundations proqramı başlanğıc səviyyə üçün nəzərdə tutulub. Proqramlaşdırma təcrübəsi tələb olunmur.</div></article><article><button aria-expanded="false">Proqramlar onlayndır, yoxsa əyani?<b>+</b></button><div class="answer">Tədris formatı hələ elan edilməyib. Format və tarixlər təsdiqləndikdə burada yenilənəcək.</div></article><article><button aria-expanded="false">Sertifikat necə əldə olunur?<b>+</b></button><div class="answer">Sertifikat yalnız iştirakla deyil, qiymətləndirmə tələblərini, imtahanı və yekun layihəni uğurla tamamlamaqla verilməlidir. Sertifikatlaşdırma prosesi hazırlanır.</div></article><article><button aria-expanded="false">Proqramların qiyməti nə qədərdir?<b>+</b></button><div class="answer">Qiymətlər hələ müəyyən edilməyib. Rəsmi qəbul açıldıqda proqram müddəti, formatı və qiyməti ayrıca dərc olunacaq.</div></article></div></section>
 <section class="contact wrap" id="contact"><div class="contactmain"><h2>AI ilə işləməyi<br><em>bacarığa çevir.</em></h2><p>Akademiyanın açılış və qəbul elanlarından xəbərdar olmaq üçün marağını bildir.</p><form class="contactform" id="form"><label for="email">E-POÇT ÜNVANIN</label><div class="email"><input id="email" type="email" placeholder="name@example.com" required><button>Göndər</button></div><small id="formnote">Form göndəriləndə e-poçt proqramı açılır. Məlumat serverdə saxlanılmır.</small></form></div></section>
 </main><footer class="footer wrap"><a class="brand" href="#top"><img class="brand-mark" src="/assets/airan-mark.svg" alt="" width="24" height="24"><span>AIRAN</span></a><span>Öyrən. Tətbiq et. Yarat.</span><span>© 2026 AIRAN</span></footer>
-<dialog class="sheet" id="modal" aria-labelledby="mtitle"><button class="close" data-close>×</button><h2 id="mtitle"></h2><p id="mdesc"></p><div class="modules" id="modules"></div><a class="btn" href="#contact" data-close>Yeniliklərdən xəbərdar ol</a></dialog>
+<dialog class="sheet" id="modal" aria-labelledby="mtitle"><button class="close" aria-label="Bağla" data-close>×</button><h2 id="mtitle"></h2><p id="mdesc"></p><div class="modules" id="modules"></div><a class="btn" href="#contact" data-close>Yeniliklərdən xəbərdar ol</a></dialog>
 <script>
 const curriculum={
 foundations:["Süni intellektə giriş və əsas anlayışlar","Machine Learning və Deep Learning-ə ümumi baxış","LLM-lər necə işləyir? Token, context və limitations","Prompt design və strukturlaşdırılmış tapşırıqvermə","AI alətləri ilə gündəlik iş axınları","Etika, məxfilik və nəticələrin yoxlanılması"],
@@ -133,15 +203,17 @@ const CONTACT_EMAIL="";
 const $=q=>document.querySelector(q),$$=q=>document.querySelectorAll(q);
 $$(".filter").forEach(b=>b.onclick=()=>{$$(".filter").forEach(x=>x.classList.toggle("active",x===b));$$(".course").forEach(c=>c.hidden=b.dataset.filter!=="all"&&c.dataset.level!==b.dataset.filter)});
 const modal=$("#modal");
-$$("[data-open]").forEach(b=>b.onclick=()=>{const k=b.dataset.open;$("#mtitle").textContent=meta[k][1];$("#mdesc").textContent=meta[k][2];$("#modules").innerHTML=curriculum[k].map((m,i)=>'<div class="module"><b>'+(i+1)+'</b>'+m+'</div>').join("");modal.showModal()});
+$$("[data-open]").forEach(b=>b.onclick=()=>{const k=b.dataset.open;$("#mtitle").textContent=meta[k][1];$("#mdesc").textContent=meta[k][2];$("#modules").innerHTML=curriculum[k].map((m,i)=>'<div class="module"><b>'+(i+1)+'</b>'+m+'</div>').join("");modal.showModal();modal.scrollTop=0});
 $$("[data-close]").forEach(x=>x.addEventListener("click",()=>modal.close()));
 const menu=$("#menu"),nav=$("#nav");function setMenu(o){nav.classList.toggle("show",o);menu.setAttribute("aria-expanded",o)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('show')){setMenu(false);menu.focus()}});
 menu.onclick=()=>setMenu(!nav.classList.contains("show"));$$("nav a").forEach(a=>a.onclick=()=>setMenu(false));
 $$(".faq button").forEach(b=>b.onclick=()=>b.setAttribute("aria-expanded",b.parentElement.classList.toggle("open")));
 if(!CONTACT_EMAIL){$("#form").outerHTML='<a class="btn" href="/student.html">Şəxsi kabinetə daxil ol →</a>'}else{$("#form").onsubmit=e=>{e.preventDefault();location.href="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent("AIRAN — kursa qeydiyyat")+"&body="+encodeURIComponent("Salam, AIRAN kursu ilə maraqlanıram. E-poçt: "+$("#email").value)}}
 $$("[data-pick]").forEach(b=>b.onclick=()=>$('[data-open="'+b.dataset.pick+'"]').click());
 $$(".course").forEach(c=>c.onpointermove=e=>{const r=c.getBoundingClientRect();c.style.setProperty("--x",e.clientX-r.left+"px");c.style.setProperty("--y",e.clientY-r.top+"px")});
 const TR={"Proqramlar":{"en":"Programs","ru":"Программы"},"Təhsil modeli":{"en":"How we teach","ru":"Как мы учим"},"Layihələr":{"en":"Projects","ru":"Проекты"},"Akademiya":{"en":"Academy","ru":"Академия"},"Gənclər üçün AI kursu":{"en":"AI course for young people","ru":"AI-курс для молодёжи"},"AI ilə danışma.":{"en":"Don't just chat with AI.","ru":"Не просто общайся с AI."},"Nəsə qur.":{"en":"Build something.","ru":"Создавай."},"Süni intellekti öyrən, öz layihəni yarat.":{"en":"Learn AI and create your own project.","ru":"Изучи AI и создай свой проект."},"Sən nə etmək istəyirsən?":{"en":"What do you want to do?","ru":"Что ты хочешь делать?"},"Sıfırdan başlayıram":{"en":"Start from zero","ru":"Начать с нуля"},"İşləri avtomatlaşdırım":{"en":"Automate tasks","ru":"Автоматизировать дела"},"Data ilə işləyim":{"en":"Work with data","ru":"Работать с данными"},"AI tətbiqi qurum":{"en":"Build an AI app","ru":"Создать AI-приложение"},"Video və dizayn edim":{"en":"Make video and design","ru":"Делать видео и дизайн"},"AI haqqında danışmaq asandır.":{"en":"Talking about AI is easy.","ru":"Говорить об AI легко."},"Onunla nəsə qurmaq":{"en":"Building with it","ru":"Создавать с ним"},"fərq yaradır.":{"en":"makes the difference.","ru":"вот что важно."},"AIRAN texnologiyanı praktik bacarığa çevirən təhsil platformasıdır. Məqsədimiz alət siyahısı əzbərlətmək deyil, düşünməyi, qurmağı və nəticə əldə etməyi öyrətməkdir.":{"en":"AIRAN is a learning platform that turns technology into practical skill. Our goal is not memorising lists of tools but teaching you to think, build and get results.","ru":"AIRAN — образовательная платформа, превращающая технологии в практический навык. Мы учим не заучивать списки инструментов, а думать, создавать и получать результат."},"Understand":{"en":"Understand","ru":"Пойми","az":"Anla"},"Texnologiyanın necə işlədiyini və harada fayda verdiyini anla.":{"en":"Understand how the technology works and where it helps.","ru":"Пойми, как работает технология и где она полезна."},"Apply":{"en":"Apply","ru":"Применяй","az":"Tətbiq et"},"Bilikləri real iş axınlarına və konkret problemlərə tətbiq et.":{"en":"Apply what you know to real workflows and concrete problems.","ru":"Применяй знания в реальных процессах и конкретных задачах."},"Create":{"en":"Create","ru":"Создавай","az":"Yarat"},"Portfolioya daxil edə biləcəyin işlək layihələr ortaya çıxar.":{"en":"Produce working projects you can add to your portfolio.","ru":"Делай рабочие проекты для своего портфолио."},"Bacarıq istiqamətini":{"en":"Choose your","ru":"Выбери"},"seç.":{"en":"path.","ru":"направление."},"İlk addımdan ixtisaslaşmaya qədər. Proqramlar mərhələli qurulur və praktiki nəticə ilə tamamlanır.":{"en":"From first step to specialisation. Programs are built in stages and end with a practical result.","ru":"От первого шага до специализации. Программы идут поэтапно и завершаются практическим результатом."},"Hamısı 05":{"en":"All 05","ru":"Все 05"},"Foundation":{"en":"Foundation","ru":"Старт","az":"Başlanğıc"},"Professional":{"en":"Professional","ru":"Профи","az":"Peşəkar"},"Specialist":{"en":"Specialist","ru":"Эксперт","az":"İxtisas"},"BAŞLANĞIC SƏVİYYƏ":{"en":"BEGINNER LEVEL","ru":"НАЧАЛЬНЫЙ УРОВЕНЬ"},"6 MODUL":{"en":"6 MODULES","ru":"6 МОДУЛЕЙ"},"Süni intellektin əsasları, LLM-lər, prompt düşüncəsi, alətlər və təhlükəsiz istifadə.":{"en":"AI basics, LLMs, prompt thinking, tools and safe use.","ru":"Основы AI, LLM, промпт-мышление, инструменты и безопасное использование."},"Bax":{"en":"View","ru":"Открыть"},"PROFESSIONAL":{"en":"PROFESSIONAL","ru":"ПРОФЕССИОНАЛЬНЫЙ","az":"PEŞƏKAR"},"8 MODUL":{"en":"8 MODULES","ru":"8 МОДУЛЕЙ"},"API-lər, workflow-lar, no-code və kod əsaslı avtomatlaşdırma, AI agentləri.":{"en":"APIs, workflows, no-code and code-based automation, AI agents.","ru":"API, workflow, автоматизация без кода и с кодом, AI-агенты."},"SQL, Python, data storytelling, analitika və AI ilə qərar dəstəyi.":{"en":"SQL, Python, data storytelling, analytics and AI decision support.","ru":"SQL, Python, визуальные истории из данных, аналитика и поддержка решений с AI."},"İXTİSASLAŞMA":{"en":"SPECIALISATION","ru":"СПЕЦИАЛИЗАЦИЯ"},"10 MODUL":{"en":"10 MODULES","ru":"10 МОДУЛЕЙ"},"Python, RAG, embeddings, vector database və production-ready AI sistemləri.":{"en":"Python, RAG, embeddings, vector databases and production-ready AI systems.","ru":"Python, RAG, эмбеддинги, векторные базы и готовые к продакшену AI-системы."},"7 MODUL":{"en":"7 MODULES","ru":"7 МОДУЛЕЙ"},"Generativ vizual, video, dizayn sistemləri və yaradıcı istehsal workflow-ları.":{"en":"Generative visuals, video, design systems and creative production workflows.","ru":"Генеративная графика, видео, дизайн-системы и креативные workflow."},"● Proqram strukturları ilkin akademik kurikulumdur. Qəbul və tədris tarixləri elan edilməyib.":{"en":"● Program structures are a preliminary curriculum. Admission and class dates have not been announced.","ru":"● Структура программ предварительная. Даты набора и занятий ещё не объявлены."},"Videoya baxıb":{"en":"We don't stop at","ru":"Мы не ограничиваемся"},"bitirmirik.":{"en":"watching videos.","ru":"просмотром видео."},"Hər mərhələdə öyrənilən bilik real tapşırıq, layihə və qiymətləndirmə ilə yoxlanılır.":{"en":"At every stage knowledge is checked through real tasks, projects and assessment.","ru":"На каждом этапе знания проверяются задачами, проектами и оцениванием."},"Assess":{"en":"Assess","ru":"Оценка","az":"Qiymətləndir"},"Başlanğıc bilik və məqsədlərin müəyyənləşdirilməsi.":{"en":"Identifying your starting knowledge and goals.","ru":"Определяем начальный уровень и цели."},"Learn":{"en":"Learn","ru":"Обучение","az":"Öyrən"},"Strukturlaşdırılmış dərslər, izahlar və yönləndirilmiş praktika.":{"en":"Structured lessons, explanations and guided practice.","ru":"Структурированные уроки, объяснения и практика с поддержкой."},"Build":{"en":"Build","ru":"Практика","az":"Qur"},"Real ssenarilər əsasında fərdi və komanda layihələri.":{"en":"Individual and team projects based on real scenarios.","ru":"Личные и командные проекты на реальных сценариях."},"Validate":{"en":"Validate","ru":"Проверка","az":"Təsdiqlə"},"İmtahan, layihə müdafiəsi və bacarıq qiymətləndirməsi.":{"en":"Exam, project defence and skills assessment.","ru":"Экзамен, защита проекта и оценка навыков."},"Öyrəndiyini":{"en":"Show what","ru":"Покажи, чему"},"göstər.":{"en":"you learned.","ru":"ты научился."},"Portfolio real bacarığın sübutudur. Hər istiqamət öz layihə standartları ilə tamamlanır.":{"en":"A portfolio proves real skill. Every track ends with its own project standards.","ru":"Портфолио доказывает навык. У каждого направления свои требования к проекту."},"Incoming request　 RECEIVED":{"en":"Incoming request　 RECEIVED","ru":"Входящий запрос　 ПОЛУЧЕН","az":"Daxil olan sorğu　 QƏBUL EDİLDİ"},"AI classification　 PROCESSING":{"en":"AI classification　 PROCESSING","ru":"AI-классификация　 В РАБОТЕ","az":"AI təsnifatı　 İCRADADIR"},"Workflow executed　 DONE":{"en":"Workflow executed　 DONE","ru":"Workflow выполнен　 ГОТОВО","az":"Proses icra olundu　 HAZIRDIR"},"Smart workflow agent":{"en":"Smart workflow agent","ru":"Умный агент процессов","az":"Ağıllı proses agenti"},"Insight dashboard":{"en":"Insight dashboard","ru":"Аналитический дашборд","az":"Analitika paneli"},"Vizual nümunələr konseptual demonstrasiyadır, tələbə işləri və ya real müştəri nəticələri kimi təqdim edilmir.":{"en":"Visual examples are concept demos, not student work or real client results.","ru":"Примеры концептуальные: это не работы студентов и не результаты реальных клиентов."},"AI dövründə üstünlük ən çox aləti tanımaq deyil.":{"en":"In the age of AI, the edge is not knowing the most tools.","ru":"В эпоху AI преимущество не в количестве знакомых инструментов."},"Doğru problemi seçmək və işləyən həll qurmaqdır.":{"en":"It is choosing the right problem and building a solution that works.","ru":"А в умении выбрать верную задачу и создать рабочее решение."},"Sualların":{"en":"Questions and","ru":"Вопросы и"},"cavabları.":{"en":"answers.","ru":"ответы."},"Qəbul və tədris prosesi ilə bağlı əsas məlumatlar.":{"en":"Key information about admission and learning.","ru":"Главное о приёме и обучении."},"AI sahəsində təcrübəm yoxdur. Başlaya bilərəm?":{"en":"I have no AI experience. Can I start?","ru":"У меня нет опыта в AI. Можно начать?"},"Bəli. AI Foundations proqramı başlanğıc səviyyə üçün nəzərdə tutulub. Proqramlaşdırma təcrübəsi tələb olunmur.":{"en":"Yes. AI Foundations is designed for beginners. No programming experience is required.","ru":"Да. AI Foundations рассчитана на новичков. Опыт программирования не нужен."},"Proqramlar onlayndır, yoxsa əyani?":{"en":"Are the programs online or in person?","ru":"Обучение онлайн или очно?"},"Tədris formatı hələ elan edilməyib. Format və tarixlər təsdiqləndikdə burada yenilənəcək.":{"en":"The format has not been announced yet. It will be updated here once format and dates are confirmed.","ru":"Формат ещё не объявлен. Информация появится здесь после подтверждения формата и дат."},"Sertifikat necə əldə olunur?":{"en":"How do I get a certificate?","ru":"Как получить сертификат?"},"Sertifikat yalnız iştirakla deyil, qiymətləndirmə tələblərini, imtahanı və yekun layihəni uğurla tamamlamaqla verilməlidir. Sertifikatlaşdırma prosesi hazırlanır.":{"en":"A certificate should be issued not for attendance alone but after passing the assessments, exam and final project. The certification process is being prepared.","ru":"Сертификат должен выдаваться не за посещение, а после оценивания, экзамена и итогового проекта. Процесс сертификации готовится."},"Proqramların qiyməti nə qədərdir?":{"en":"How much do the programs cost?","ru":"Сколько стоят программы?"},"Qiymətlər hələ müəyyən edilməyib. Rəsmi qəbul açıldıqda proqram müddəti, formatı və qiyməti ayrıca dərc olunacaq.":{"en":"Prices are not set yet. Duration, format and price will be published when admission officially opens.","ru":"Цены ещё не определены. Длительность, формат и стоимость опубликуем при открытии набора."},"AI ilə işləməyi":{"en":"Turn working with AI","ru":"Преврати работу с AI"},"bacarığa çevir.":{"en":"into a skill.","ru":"в навык."},"Akademiyanın açılış və qəbul elanlarından xəbərdar olmaq üçün marağını bildir.":{"en":"Register your interest to hear about the opening and admission.","ru":"Сообщи о своём интересе, чтобы узнать об открытии и наборе."},"Qeydiyyat hələ açılmayıb.":{"en":"Registration is not open yet.","ru":"Регистрация ещё не открыта."},"Öyrən. Tətbiq et. Yarat.":{"en":"Learn. Apply. Create.","ru":"Учись. Применяй. Создавай."},"Yeniliklərdən xəbərdar ol":{"en":"Get updates","ru":"Узнавать новости"},"Süni intellektə giriş və əsas anlayışlar":{"en":"Introduction to AI and core concepts","ru":"Введение в AI и основные понятия"},"Machine Learning və Deep Learning-ə ümumi baxış":{"en":"Overview of Machine Learning and Deep Learning","ru":"Обзор Machine Learning и Deep Learning"},"LLM-lər necə işləyir? Token, context və limitations":{"en":"How do LLMs work? Tokens, context and limitations","ru":"Как работают LLM? Токены, контекст, ограничения"},"Prompt design və strukturlaşdırılmış tapşırıqvermə":{"en":"Prompt design and structured tasking","ru":"Дизайн промптов и структурированные задания"},"AI alətləri ilə gündəlik iş axınları":{"en":"Everyday workflows with AI tools","ru":"Повседневные процессы с AI-инструментами"},"Etika, məxfilik və nəticələrin yoxlanılması":{"en":"Ethics, privacy and checking results","ru":"Этика, конфиденциальность и проверка результатов"},"Süni intellektin əsaslarını başa düşmək, müasir AI alətlərindən düşünülmüş və təhlükəsiz istifadə etmək üçün başlanğıc proqramı.":{"en":"A starter program to understand AI basics and use modern AI tools thoughtfully and safely.","ru":"Стартовая программа: понять основы AI и осознанно, безопасно пользоваться современными инструментами."},"Workflow mapping və proses analizi":{"en":"Workflow mapping and process analysis","ru":"Карта процессов и их анализ"},"No-code automation prinsipləri":{"en":"No-code automation principles","ru":"Принципы no-code автоматизации"},"API, JSON və webhook əsasları":{"en":"API, JSON and webhook basics","ru":"Основы API, JSON и webhook"},"LLM-ləri workflow-lara inteqrasiya etmək":{"en":"Integrating LLMs into workflows","ru":"Интеграция LLM в процессы"},"AI agentlərinin arxitekturası":{"en":"AI agent architecture","ru":"Архитектура AI-агентов"},"Human-in-the-loop və təhlükəsizlik":{"en":"Human-in-the-loop and safety","ru":"Контроль человеком и безопасность"},"Error handling, logging və test":{"en":"Error handling, logging and testing","ru":"Обработка ошибок, логи и тесты"},"Yekun: işlək avtomatlaşdırma sistemi":{"en":"Final: a working automation system","ru":"Итог: рабочая система автоматизации"},"Təkrarlanan prosesləri avtomatlaşdırmaq, API-ləri birləşdirmək və etibarlı AI workflow-ları qurmaq üçün praktiki istiqamət.":{"en":"A practical track to automate repetitive processes, connect APIs and build reliable AI workflows.","ru":"Практика: автоматизация повторяющихся процессов, связка API и надёжные AI-workflow."},"Data literacy və analitik düşüncə":{"en":"Data literacy and analytical thinking","ru":"Грамотность данных и аналитическое мышление"},"Excel/Sheets ilə məlumat hazırlığı":{"en":"Data preparation with Excel/Sheets","ru":"Подготовка данных в Excel/Sheets"},"SQL və relational database əsasları":{"en":"SQL and relational database basics","ru":"Основы SQL и реляционных баз"},"Python ilə data analysis":{"en":"Data analysis with Python","ru":"Анализ данных на Python"},"Statistika və exploratory analysis":{"en":"Statistics and exploratory analysis","ru":"Статистика и разведочный анализ"},"AI ilə analitik workflow-lar":{"en":"Analytics workflows with AI","ru":"Аналитические процессы с AI"},"Dashboard və data storytelling":{"en":"Dashboards and data storytelling","ru":"Дашборды и истории из данных"},"Yekun: qərar dəstəyi layihəsi":{"en":"Final: a decision support project","ru":"Итог: проект поддержки решений"},"Məlumatı təmizləmək, təhlil etmək və qərarverməyə kömək edən aydın nəticələrə çevirmək.":{"en":"Clean and analyse data and turn it into clear conclusions that support decisions.","ru":"Очищать и анализировать данные, превращая их в ясные выводы для решений."},"Python və software engineering foundations":{"en":"Python and software engineering foundations","ru":"Основы Python и разработки ПО"},"Model API-ləri və inference":{"en":"Model APIs and inference","ru":"API моделей и инференс"},"Embeddings və semantic search":{"en":"Embeddings and semantic search","ru":"Эмбеддинги и семантический поиск"},"RAG arxitekturası":{"en":"RAG architecture","ru":"Архитектура RAG"},"Vector database və retrieval evaluation":{"en":"Vector databases and retrieval evaluation","ru":"Векторные базы и оценка поиска"},"Tool calling və agent orchestration":{"en":"Tool calling and agent orchestration","ru":"Вызов инструментов и оркестрация агентов"},"Testing, observability və guardrails":{"en":"Testing, observability and guardrails","ru":"Тестирование, мониторинг и ограничители"},"Deployment və production fundamentals":{"en":"Deployment and production fundamentals","ru":"Деплой и основы продакшена"},"Performance və cost optimization":{"en":"Performance and cost optimization","ru":"Оптимизация скорости и затрат"},"Yekun: production-style AI application":{"en":"Final: a production-style AI application","ru":"Итог: AI-приложение продакшен-уровня"},"Müasir AI tətbiqlərinin arxitekturasını qurmaq və real mühitdə işləyə bilən sistemlər hazırlamaq üçün ixtisaslaşma.":{"en":"A specialisation in designing modern AI applications and building systems that work in real environments.","ru":"Специализация: архитектура современных AI-приложений и системы для реальной среды."},"Generative AI ekosistemi":{"en":"The generative AI ecosystem","ru":"Экосистема генеративного AI"},"Vizual prompt və art direction":{"en":"Visual prompting and art direction","ru":"Визуальные промпты и арт-дирекшн"},"Image generation workflow-ları":{"en":"Image generation workflows","ru":"Процессы генерации изображений"},"AI video və motion əsasları":{"en":"AI video and motion basics","ru":"Основы AI-видео и моушна"},"Brand consistency və style systems":{"en":"Brand consistency and style systems","ru":"Единство бренда и системы стиля"},"Creative production pipeline":{"en":"Creative production pipeline","ru":"Конвейер креативного производства"},"Yekun: konseptdən təqdimata kampaniya":{"en":"Final: a campaign from concept to presentation","ru":"Итог: кампания от идеи до презентации"},"Generativ AI-dan istifadə etməklə vizual ideyaları, dizayn sistemlərini və kontent istehsalını peşəkar workflow-a çevirmək.":{"en":"Turn visual ideas, design systems and content production into a professional workflow with generative AI.","ru":"Профессиональный workflow для визуальных идей, дизайна и контента на генеративном AI."},"Menyu":{"en":"Menu","ru":"Меню"},"Noutbukda AI ilə söhbət":{"en":"Chatting with AI on a laptop","ru":"Общение с AI на ноутбуке"},"Açıq kitab":{"en":"Open book","ru":"Открытая книга"},"Bir-birinə bağlı addımlar":{"en":"Connected steps","ru":"Связанные шаги"},"Qrafik":{"en":"Chart","ru":"График"},"Kod pəncərəsi":{"en":"Code window","ru":"Окно кода"},"Rəsm və fırça":{"en":"Drawing and brush","ru":"Рисунок и кисть"}},TITLES={"az": "AIRAN — Gənclər üçün AI kursu", "en": "AIRAN — AI course for young people", "ru": "AIRAN — AI-курс для молодёжи"};
+Object.assign(TR,{"AI ilə öyrən.": {"en": "Learn AI.", "ru": "Изучай ИИ."}, "Layihə qur.": {"en": "Build with it.", "ru": "Создавай."}, "İlk sorğudan öz AI tətbiqinə qədər. Beş proqramdan sənə uyğun olanı seç.": {"en": "From your first prompt to your own AI app. Choose the right one of five programs for you.", "ru": "От первого запроса до своего ИИ-приложения. Выбери одну из пяти программ."}, "Proqramlara bax": {"en": "View programs", "ru": "Все программы"}, "Şəxsi kabinet": {"en": "Student portal", "ru": "Личный кабинет"}, "Bağla": {"en": "Close", "ru": "Закрыть"}, "Anla": {"en": "Understand", "ru": "Изучай"}, "Tətbiq et": {"en": "Apply", "ru": "Применяй"}, "Yarat": {"en": "Create", "ru": "Создавай"}});
 let lang="az";try{lang=localStorage.getItem("airan-lang")||"az"}catch(e){}if(!TITLES[lang])lang="az";
 const orig=new WeakMap(),attrs=[...$$("[aria-label],[placeholder]")].map(e=>{const n=e.hasAttribute("placeholder")?"placeholder":"aria-label";return[e,n,e.getAttribute(n)]});
 const tr=k=>(TR[k]&&TR[k][lang])||k;
@@ -150,4 +222,56 @@ function setLang(l){lang=l;try{localStorage.setItem("airan-lang",l)}catch(e){}do
 $$("[data-lang]").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 $$("[data-open]").forEach(b=>b.addEventListener("click",()=>translate(modal)));
 setLang(lang);
+// Project a continuous, twisted loop of etched glass onto the display.
+// Render once per resolution, then let the compositor handle the motion.
+(() => {
+  const surface=document.getElementById("glass"), panel=surface.parentElement;
+  const ctx=surface.getContext("2d");
+  if(!ctx)return;
+  const {cos,sin,PI,atan2,hypot}=Math;
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+  const point=t=>{
+    const r=171+31*cos(3*t+.2);
+    const x=r*cos(t), y=r*sin(t), z=93*sin(3*t+.2);
+    return [x*.94+z*.34,y*.87-z*.44,z*.78-x*.26+y*.42];
+  };
+  const count=236;
+  function paint(){
+    const size=Math.min(1500,Math.ceil(surface.clientWidth*Math.max(1.8,devicePixelRatio)));
+    if(!size||surface.width===size)return;
+    surface.width=surface.height=size;
+    ctx.setTransform(size/630,0,0,size/630,size/2,size/2);
+    for(const i of Array.from({length:count},(_,i)=>i).sort((a,b)=>point(a/count*2*PI+.15)[2]-point(b/count*2*PI+.15)[2])){
+      const t=i/count*2*PI+.15, [x,y,z]=point(t), [a,b,c]=point(t+.002);
+      const angle=atan2(b-y,a-x), slope=(c-z)/hypot(a-x,b-y,c-z);
+      const r=91+16*sin(3*t+.62), scale=1+z/1250;
+      ctx.save();ctx.translate(x*scale,y*scale);
+      ctx.rotate(angle+PI*.5);ctx.scale(scale,scale);
+      const ry=r*(.32+.53*Math.abs(slope));
+      const hue=235+31*sin(2*t+1)+20*cos(3*t+1.6);
+      const bright=.5+.5*cos(t*3-.68);
+      const ink=ctx.createLinearGradient(-r,-ry,r,ry);
+      const ridge=ctx.createLinearGradient(-r,0,r,0);
+      const hueAt=(v,l,alpha)=>'hsla('+v+',96%,'+l+'%,'+alpha+')';
+      const offset=.25+.44*(1+sin(t*3))*.5;
+      [[0,20,86,.86],[.045,0,55,.58],[.095,16,25,.55],[offset-.09,-12,30,.57],[offset,10,62,.53],[offset+.035,28,92,.68],[offset+.075,40,65,.46],[.81,15,19,.7],[.93,-12,42,.4],[1,-48,76,.88]].forEach(([k,h,l,o])=>ink.addColorStop(k,hueAt(hue+h,l,o)));
+      [[0,0,98,.98],[.035,-20,78,.88],[.13,0,60,.09],[.25,10,79,.48],[.4,0,99,.72],[.58,10,80,.18],[.72,14,58,.12],[.92,-15,74,.95],[1,0,99,.96]].forEach(([k,h,l,o])=>ridge.addColorStop(k,hueAt(hue+h,l,o)));
+      ctx.beginPath();ctx.ellipse(0,0,r,ry,.28*sin(3*t+.74),0,2*PI);ctx.fillStyle=ink;ctx.fill();
+      ctx.strokeStyle=ridge;ctx.lineWidth=1.6+bright*1.05;ctx.stroke();
+      ctx.scale(.958,.94);ctx.strokeStyle='rgba(212,237,255,.27)';ctx.lineWidth=.85;ctx.stroke();
+      ctx.restore();
+    }
+  }
+  paint();
+  if(window.ResizeObserver)new ResizeObserver(paint).observe(surface);
+  if(matchMedia("(pointer:fine)").matches){
+    panel.onpointermove=e=>{
+      if(reduce.matches)return;
+      const r=panel.getBoundingClientRect();
+      panel.style.setProperty("--x",(e.clientX-r.left)/r.width-.5);
+      panel.style.setProperty("--y",(e.clientY-r.top)/r.height-.5);
+    };
+    panel.onpointerleave=()=>{panel.style.removeProperty("--x");panel.style.removeProperty("--y")};
+  }
+})();
 </script></body></html>
